@@ -5152,7 +5152,8 @@
             1,
             "Mariposa lunar",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             266,
@@ -5160,7 +5161,8 @@
             1,
             "Mariposa lunar",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             470,
@@ -5168,7 +5170,8 @@
             2,
             "Vigia dos esporos",
             "Raro",
-            90
+            90,
+            "pkg.monster.spare.4"
           ],
           [
             516,
@@ -5176,7 +5179,8 @@
             3,
             "Lobo micelial",
             "Elite",
-            130
+            130,
+            "pkg.monster.spare.5"
           ],
           [
             648,
@@ -5184,7 +5188,53 @@
             2,
             "Matriarca do Bosque",
             "Chefe",
-            210
+            210,
+            "pkg.monster.spare.5"
+          ],
+          [
+            752,
+            130,
+            0,
+            "Broto do bosque",
+            "Comum",
+            45,
+            null
+          ],
+          [
+            893,
+            190,
+            3,
+            "Lobo micelial",
+            "Raro",
+            95,
+            "pkg.monster.spare.4"
+          ],
+          [
+            860,
+            344,
+            1,
+            "Mariposa crepuscular",
+            "Comum",
+            50,
+            null
+          ],
+          [
+            711,
+            448,
+            0,
+            "Broto ancião",
+            "Elite",
+            140,
+            "pkg.monster.spare.5"
+          ],
+          [
+            930,
+            466,
+            2,
+            "Cogumelo sentinela",
+            "Raro",
+            90,
+            "pkg.monster.spare.4"
           ]
         ],
         "nodes": [
@@ -5199,6 +5249,22 @@
           [
             599,
             105
+          ],
+          [
+            792,
+            285
+          ],
+          [
+            918,
+            142
+          ],
+          [
+            882,
+            466
+          ],
+          [
+            683,
+            423
           ]
         ]
       },
@@ -5223,7 +5289,8 @@
             0,
             "Sentinela do átrio",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             266,
@@ -5231,7 +5298,8 @@
             0,
             "Sentinela do átrio",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             470,
@@ -5239,7 +5307,8 @@
             2,
             "Vigia das inscrições",
             "Raro",
-            90
+            90,
+            "pkg.monster.spare.5"
           ],
           [
             516,
@@ -5247,7 +5316,8 @@
             3,
             "Guardião de bronze",
             "Elite",
-            130
+            130,
+            "pkg.monster.spare.2"
           ],
           [
             648,
@@ -5255,7 +5325,53 @@
             3,
             "Arauto do Zênite",
             "Chefe",
-            210
+            210,
+            "pkg.monster.spare.2"
+          ],
+          [
+            752,
+            130,
+            1,
+            "Mariposa do claustro",
+            "Comum",
+            45,
+            null
+          ],
+          [
+            893,
+            190,
+            3,
+            "Guardião de bronze",
+            "Raro",
+            95,
+            "pkg.monster.spare.5"
+          ],
+          [
+            860,
+            344,
+            0,
+            "Sentinela da nave",
+            "Comum",
+            50,
+            null
+          ],
+          [
+            711,
+            448,
+            1,
+            "Mariposa do claustro",
+            "Elite",
+            140,
+            "pkg.monster.spare.2"
+          ],
+          [
+            930,
+            466,
+            2,
+            "Vigia das inscrições",
+            "Raro",
+            90,
+            "pkg.monster.spare.5"
           ]
         ],
         "nodes": [
@@ -5270,6 +5386,22 @@
           [
             599,
             105
+          ],
+          [
+            792,
+            285
+          ],
+          [
+            918,
+            142
+          ],
+          [
+            882,
+            466
+          ],
+          [
+            683,
+            423
           ]
         ]
       },
@@ -5294,7 +5426,8 @@
             2,
             "Vigia de ametista",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             266,
@@ -5302,7 +5435,8 @@
             2,
             "Vigia de ametista",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             470,
@@ -5310,7 +5444,8 @@
             1,
             "Mariposa do veio",
             "Raro",
-            90
+            90,
+            "pkg.monster.spare.3"
           ],
           [
             516,
@@ -5318,7 +5453,8 @@
             3,
             "Lobo corrompido",
             "Elite",
-            130
+            130,
+            "pkg.monster.spare.4"
           ],
           [
             648,
@@ -5326,7 +5462,53 @@
             3,
             "Regente da Mina",
             "Chefe",
-            210
+            210,
+            "pkg.monster.spare.4"
+          ],
+          [
+            752,
+            130,
+            0,
+            "Escaravelho de ametista",
+            "Comum",
+            45,
+            null
+          ],
+          [
+            893,
+            190,
+            3,
+            "Lobo corrompido",
+            "Raro",
+            95,
+            "pkg.monster.spare.3"
+          ],
+          [
+            860,
+            344,
+            1,
+            "Mariposa do veio",
+            "Comum",
+            50,
+            null
+          ],
+          [
+            711,
+            448,
+            0,
+            "Escaravelho de ametista",
+            "Elite",
+            140,
+            "pkg.monster.spare.4"
+          ],
+          [
+            930,
+            466,
+            2,
+            "Vigia de ametista",
+            "Raro",
+            90,
+            "pkg.monster.spare.3"
           ]
         ],
         "nodes": [
@@ -5341,6 +5523,22 @@
           [
             599,
             105
+          ],
+          [
+            792,
+            285
+          ],
+          [
+            918,
+            142
+          ],
+          [
+            882,
+            466
+          ],
+          [
+            683,
+            423
           ]
         ]
       },
@@ -5365,7 +5563,8 @@
             0,
             "Escaravelho solar",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             266,
@@ -5373,7 +5572,8 @@
             0,
             "Escaravelho solar",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             470,
@@ -5381,7 +5581,8 @@
             1,
             "Asa do meio-dia",
             "Raro",
-            90
+            90,
+            "pkg.monster.spare.5"
           ],
           [
             516,
@@ -5389,7 +5590,8 @@
             2,
             "Vigia das dunas",
             "Elite",
-            130
+            130,
+            "pkg.monster.spare.2"
           ],
           [
             648,
@@ -5397,7 +5599,53 @@
             3,
             "Regente das Brasas",
             "Chefe",
-            210
+            210,
+            "pkg.monster.spare.2"
+          ],
+          [
+            752,
+            130,
+            1,
+            "Asa do meio-dia",
+            "Comum",
+            45,
+            null
+          ],
+          [
+            893,
+            190,
+            2,
+            "Vigia das dunas",
+            "Raro",
+            95,
+            "pkg.monster.spare.5"
+          ],
+          [
+            860,
+            344,
+            0,
+            "Escaravelho solar",
+            "Comum",
+            50,
+            null
+          ],
+          [
+            711,
+            448,
+            0,
+            "Escaravelho solar",
+            "Elite",
+            140,
+            "pkg.monster.spare.2"
+          ],
+          [
+            930,
+            466,
+            1,
+            "Asa do meio-dia",
+            "Raro",
+            90,
+            "pkg.monster.spare.5"
           ]
         ],
         "nodes": [
@@ -5412,6 +5660,22 @@
           [
             599,
             105
+          ],
+          [
+            792,
+            285
+          ],
+          [
+            918,
+            142
+          ],
+          [
+            882,
+            466
+          ],
+          [
+            683,
+            423
           ]
         ]
       },
@@ -5436,7 +5700,8 @@
             3,
             "Lobo da neve",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             266,
@@ -5444,7 +5709,8 @@
             3,
             "Lobo da neve",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             470,
@@ -5452,7 +5718,8 @@
             1,
             "Asa boreal",
             "Raro",
-            90
+            90,
+            "pkg.monster.spare.3"
           ],
           [
             516,
@@ -5460,7 +5727,8 @@
             2,
             "Vigia glacial",
             "Elite",
-            130
+            130,
+            "pkg.monster.spare.4"
           ],
           [
             648,
@@ -5468,7 +5736,53 @@
             3,
             "Alfa da Serra",
             "Chefe",
-            210
+            210,
+            "pkg.monster.spare.4"
+          ],
+          [
+            752,
+            130,
+            2,
+            "Vigia glacial",
+            "Comum",
+            45,
+            null
+          ],
+          [
+            893,
+            190,
+            1,
+            "Asa boreal",
+            "Raro",
+            95,
+            "pkg.monster.spare.3"
+          ],
+          [
+            860,
+            344,
+            3,
+            "Lobo da neve",
+            "Comum",
+            50,
+            null
+          ],
+          [
+            711,
+            448,
+            0,
+            "Sentinela do gelo",
+            "Elite",
+            140,
+            "pkg.monster.spare.4"
+          ],
+          [
+            930,
+            466,
+            0,
+            "Sentinela do gelo",
+            "Raro",
+            90,
+            "pkg.monster.spare.3"
           ]
         ],
         "nodes": [
@@ -5483,6 +5797,22 @@
           [
             599,
             105
+          ],
+          [
+            792,
+            285
+          ],
+          [
+            918,
+            142
+          ],
+          [
+            882,
+            466
+          ],
+          [
+            683,
+            423
           ]
         ]
       },
@@ -5507,7 +5837,8 @@
             1,
             "Mariposa sideral",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             266,
@@ -5515,7 +5846,8 @@
             1,
             "Mariposa sideral",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             470,
@@ -5523,7 +5855,8 @@
             0,
             "Sentinela de órbita",
             "Raro",
-            90
+            90,
+            "pkg.monster.spare.5"
           ],
           [
             516,
@@ -5531,7 +5864,8 @@
             3,
             "Guardião do fluxo",
             "Elite",
-            130
+            130,
+            "pkg.monster.spare.2"
           ],
           [
             648,
@@ -5539,7 +5873,53 @@
             3,
             "Sentinela do Nadir",
             "Chefe",
-            210
+            210,
+            "pkg.monster.spare.2"
+          ],
+          [
+            752,
+            130,
+            0,
+            "Sentinela de órbita",
+            "Comum",
+            45,
+            null
+          ],
+          [
+            893,
+            190,
+            2,
+            "Vigia do zodíaco",
+            "Raro",
+            95,
+            "pkg.monster.spare.5"
+          ],
+          [
+            860,
+            344,
+            1,
+            "Mariposa sideral",
+            "Comum",
+            50,
+            null
+          ],
+          [
+            711,
+            448,
+            2,
+            "Vigia do zodíaco",
+            "Elite",
+            140,
+            "pkg.monster.spare.2"
+          ],
+          [
+            930,
+            466,
+            3,
+            "Guardião do fluxo",
+            "Raro",
+            90,
+            "pkg.monster.spare.5"
           ]
         ],
         "nodes": [
@@ -5554,6 +5934,22 @@
           [
             599,
             105
+          ],
+          [
+            792,
+            285
+          ],
+          [
+            918,
+            142
+          ],
+          [
+            882,
+            466
+          ],
+          [
+            683,
+            423
           ]
         ]
       },
@@ -5578,7 +5974,8 @@
             0,
             "Sentinela esquecida",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             266,
@@ -5586,7 +5983,8 @@
             0,
             "Sentinela esquecida",
             "Comum",
-            45
+            45,
+            null
           ],
           [
             470,
@@ -5594,7 +5992,8 @@
             2,
             "Vigia do Véu",
             "Raro",
-            90
+            90,
+            "pkg.monster.spare.4"
           ],
           [
             516,
@@ -5602,7 +6001,8 @@
             3,
             "Guardião do sigilo",
             "Elite",
-            130
+            130,
+            "pkg.monster.spare.3"
           ],
           [
             648,
@@ -5610,7 +6010,53 @@
             2,
             "Arquivista do Vazio",
             "Chefe",
-            210
+            210,
+            "pkg.monster.spare.3"
+          ],
+          [
+            752,
+            130,
+            1,
+            "Mariposa do Véu",
+            "Comum",
+            45,
+            null
+          ],
+          [
+            893,
+            190,
+            3,
+            "Guardião do sigilo",
+            "Raro",
+            95,
+            "pkg.monster.spare.4"
+          ],
+          [
+            860,
+            344,
+            0,
+            "Sentinela esquecida",
+            "Comum",
+            50,
+            null
+          ],
+          [
+            711,
+            448,
+            1,
+            "Mariposa do Véu",
+            "Elite",
+            140,
+            "pkg.monster.spare.3"
+          ],
+          [
+            930,
+            466,
+            2,
+            "Vigia do Véu",
+            "Raro",
+            90,
+            "pkg.monster.spare.4"
           ]
         ],
         "nodes": [
@@ -5625,6 +6071,22 @@
           [
             599,
             105
+          ],
+          [
+            792,
+            285
+          ],
+          [
+            918,
+            142
+          ],
+          [
+            882,
+            466
+          ],
+          [
+            683,
+            423
           ]
         ]
       }
@@ -5695,9 +6157,9 @@
         "b": [
           "glacial",
           384,
-          385,
+          527,
           384,
-          360
+          499
         ],
         "step": 8,
         "secret": false
@@ -5706,9 +6168,9 @@
         "a": [
           "grove",
           650,
-          72,
+          44,
           650,
-          101
+          70
         ],
         "b": [
           "temple",
@@ -5723,9 +6185,9 @@
       {
         "a": [
           "grove",
-          730,
+          990,
           214,
-          704,
+          962,
           214
         ],
         "b": [
@@ -5741,9 +6203,9 @@
       {
         "a": [
           "temple_halls",
-          730,
+          990,
           214,
-          704,
+          962,
           214
         ],
         "b": [
@@ -5778,15 +6240,15 @@
         "a": [
           "amethyst",
           384,
-          385,
+          527,
           384,
-          360
+          499
         ],
         "b": [
           "solar",
-          730,
+          990,
           214,
-          704,
+          962,
           214
         ],
         "step": 8,
@@ -5796,16 +6258,16 @@
         "a": [
           "temple_halls",
           384,
-          385,
+          527,
           384,
-          360
+          499
         ],
         "b": [
           "sanctuary",
           384,
           44,
           384,
-          71
+          70
         ],
         "step": 10,
         "secret": false

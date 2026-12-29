@@ -381,18 +381,25 @@ function drawFieldMob(c, mob, camX, camY, time = 0) {
   // navy-red ground halo ring
   const pulse = 0.45 + 0.3 * Math.sin(time * 3.1 + (mob.phase || 0));
   c.globalAlpha = pulse;
-  c.fillStyle = "#ff8fa3";
+  c.fillStyle = mob.aggro ? "#ff9b66" : mob.rank === "Chefe" ? "#ffad8d" : mob.rank === "Elite" ? "#e2a2ff" : mob.rank === "Raro" ? "#8fe2ff" : "#ff8fa3";
   c.fillRect(x - 19, y - 1, 6, 1); c.fillRect(x + 13, y - 1, 6, 1);
   c.fillRect(x - 23, y - 2, 3, 1); c.fillRect(x + 20, y - 2, 3, 1);
   c.globalAlpha = 1;
   const sprite = mob.sprite ?? "pkg.mob." + mob.kind;
-  const ok = SR.drawSprite(c, sprite, x, y + bob, { time, scale: mob.sprite ? 0.55 : 1, queueOverhead: false });
+  const ok = SR.drawSprite(c, sprite, x, y + bob, { time, scale: mob.bigSprite ? 0.55 : 1, queueOverhead: false });
   if (!ok) SR.drawSprite(c, "monster." + mob.kind, x, y + bob - 4, { time, scale: 0.55, queueOverhead: false });
   // level badge
   const badge = { Raro: ["R", "#93e0ff"], Elite: ["E", "#e2a2ff"], Chefe: ["!", "#ffad8d"] }[mob.rank];
   const label = (badge ? `${badge[0]} · ` : "") + "NV " + mob.lvl;
   const tw = textWidth(label, 1);
   const bw = tw + 10, bh = 11, bx = x - Math.floor(bw / 2), by = y - 49 + bob;
+  if (mob.aggro || (mob.hp ?? mob.maxHp) < mob.maxHp) {
+    const bwHp = 30, bxHp = x - bwHp / 2, byHp = by - 6;
+    c.fillStyle = "#070d1e"; c.fillRect(bxHp - 1, byHp - 1, bwHp + 2, 4);
+    c.fillStyle = "#27324c"; c.fillRect(bxHp, byHp, bwHp, 2);
+    const fill = Math.max(0, Math.min(bwHp, Math.round(bwHp * (mob.hp ?? 0) / mob.maxHp)));
+    c.fillStyle = mob.aggro ? "#ff8f79" : "#d7b16c"; c.fillRect(bxHp, byHp, fill, 2);
+  }
   c.fillStyle = "#070d1e"; c.fillRect(bx, by, bw, bh);
   c.fillStyle = badge?.[1] ?? "#cda45f"; c.fillRect(bx, by, bw, 1); c.fillRect(bx, by + bh - 1, bw, 1);
   c.fillRect(bx, by, 1, bh); c.fillRect(bx + bw - 1, by, 1, bh);

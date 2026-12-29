@@ -153,7 +153,16 @@ let state,
   titleSel = 0,
   titleHit = [],
   heroDir = 0,
-  heroMoving = false;
+  heroMoving = false,
+  fieldBolts = [],
+  fieldEnemyShots = [],
+  fieldZones = [],
+  fieldParts = [],
+  fieldBeams = [],
+  fieldTexts = [],
+  fieldToasts = [],
+  fieldCombat = { rayReady: 0, skillReady: {}, shieldUntil: -1, lastHurt: -99, lastSkill: -99, hpAcc: 0, enAcc: 0 },
+  sceneCamera = { x: 0, y: 0 };
 let fresh = () => ({
   v: 1,
   map: 0,
@@ -172,6 +181,10 @@ let fresh = () => ({
   runes: [],
   phase: 0,
   won: false,
+  leader: 0,
+  ether: 2,
+  elixir: 1,
+  gear: {},
 });
 const maxHP = () => 85 + state.team.length * 8 + level() * 6,
   level = () => 1 + Math.floor(state.xp / 45);
@@ -186,6 +199,10 @@ function load() {
     let s = JSON.parse(localStorage.getItem(key));
     if (!(s?.v === 1 && Number.isInteger(s.map) && MAP_FILES[s.map] && s.team?.length && s.flags)) return null;
     if (s.room === undefined) s.room = null;
+    if (!Number.isInteger(s.leader) || !s.team.includes(s.leader)) s.leader = s.team[0];
+    if (s.ether == null) s.ether = 2;
+    if (s.elixir == null) s.elixir = 1;
+    if (!s.gear || typeof s.gear !== "object") s.gear = {};
     return s;
   } catch {
     return null;
@@ -452,6 +469,7 @@ function setstep(n) {
 }
 function start(s) {
   state = s;
+  fight = null;
   recordVisit();
   mode = "world";
   document.body.className = "playing";
@@ -461,6 +479,7 @@ function start(s) {
   close();
   buildMap();
   save();
+  toast("J ou clique: raio · K: habilidade · R: trocar líder", "#b9ebf2", 4.2);
   if (!state.flags.intro) {
     lines(
       [
@@ -516,43 +535,433 @@ function title() {
   $("#touch").hidden = true;
 }
 document.body.className = "title";
+// ---------- modern inventory: tabs, equipment slots, grid, details ----------
+const INV_TABS = ["TODOS", "EQUIP.", "MATERIAIS", "CONSUMÍVEIS"];
+const INV_TABS_SHORT = ["TODOS", "EQUIP", "MATER.", "CONS."];
+const INV_MATERIAL_ICONS = {
+  "Cristal estelar": "crystalBlue", "Esporos lunares": "leaf", "Fragmento astral": "star",
+  "Ametista viva": "crystalViolet", "Relíquia solar": "orb", "Gelo estelar": "ice",
+  "Essência cósmica": "planet", "Sigilo do Véu": "compass", "Cristal da clareira": "crystalBlue",
+  "Fragmento de cristal": "crystalBlue", "Núcleo de cobre": "coin", "Circuito lunar": "canister",
+  "Poeira estelar": "star", "Obsidiana sombria": "crystalViolet",
+};
+const INV_MATERIALS = [
+  "Cristal estelar", "Esporos lunares", "Fragmento astral", "Ametista viva", "Relíquia solar",
+  "Gelo estelar", "Essência cósmica", "Sigilo do Véu", "Cristal da clareira", "Fragmento de cristal",
+  "Núcleo de cobre", "Circuito lunar", "Poeira estelar", "Obsidiana sombria",
+];
+const INV_EQUIP = [
+  { slot: "Arma", names: ["Lâmina solar", "Lança boreal", "Raiz veloz", "Martelo de íons", "Cetro aurora"],
+    icons: ["sword", "spear", "leaf", "lightning", "star"] },
+  { slot: "Armadura", names: ["Couraça ígnea", "Manto glacial", "Gibão de musgo", "Couraça de íons", "Vestes da aurora"],
+    icons: ["shield", "shield", "shield", "shield", "shield"] },
+  { slot: "Elmo", names: ["Elmo do sol", "Diadema polar", "Coroa de folhas", "Capacete de íons", "Tiara da aurora"],
+    icons: ["medal", "medal", "medal", "medal", "medal"] },
+  { slot: "Botas", names: ["Botas solares", "Grevas glaciais", "Botas de raiz", "Botas de íon", "Sandálias de luz"],
+    icons: ["canister", "canister", "canister", "canister", "canister"] },
+  { slot: "Amuleto", names: ["Amuleto de fogo", "Amuleto de gelo", "Amuleto de folha", "Amuleto de raio", "Amuleto de luz"],
+    icons: ["crystalBlue", "crystalBlue", "crystalBlue", "crystalBlue", "crystalBlue"] },
+  { slot: "Anel", names: ["Anel do sol", "Anel polar", "Anel silvestre", "Anel de íons", "Anel da aurora"],
+    icons: ["crystalOrbit", "crystalOrbit", "crystalOrbit", "crystalOrbit", "crystalOrbit"] },
+];
+function equipmentItems(hero) {
+  return INV_EQUIP.map((s, i) => ({
+    id: `equip-${hero}-${i}`, cat: "equip", name: s.names[hero], icon: s.icons[hero],
+    count: 1, owned: true, usable: false, action: "EQUIPADO", tag: "Equipamento",
+    slot: s.slot, gearIcon: s.icons[hero],
+    desc: `${s.slot} de ${names[hero]} (${elements[hero]}). Equipado: +3% de poder nas habilidades de campo.`,
+  }));
+}
+function materialItems() {
+  const totals = new Map();
+  for (const [key, count] of Object.entries(expeditionData().loot ?? {})) {
+    const base = String(key).split(" · ")[0];
+    if (count > 0) totals.set(base, (totals.get(base) ?? 0) + count);
+  }
+  const known = [...INV_MATERIALS, ...[...totals.keys()].filter((k) => !INV_MATERIALS.includes(k))];
+  return known.map((name) => {
+    const count = name === "Cristal estelar"
+      ? Math.max(1, 1 + (state.runes?.length ?? 0) + (state.won ? 2 : 0))
+      : (totals.get(name) ?? 0);
+    return {
+      id: `mat-${name}`, cat: "material", name, icon: INV_MATERIAL_ICONS[name] ?? "crystalBlue",
+      count, owned: count > 0, usable: false, action: count > 0 ? "MATERIAL" : "VAZIO",
+      tag: name === "Cristal estelar" ? "Material raro" : "Material de síntese",
+      desc: name === "Cristal estelar"
+        ? "Cristal primordial da Cidade Estelar. Usado na evolução dos Rangers e no despertar das âncoras."
+        : `Recurso de expedição obtido em ${regions[state.map] ?? "Star Rangers"}. Usado na síntese de equipamentos e melhorias.`,
+    };
+  });
+}
+function consumableItems() {
+  const ether = state.ether ?? 2, elixir = state.elixir ?? 1;
+  return [
+    { id: "tonic", cat: "consumable", name: "Tônico solar", icon: "potionRed", count: state.items,
+      owned: state.items > 0, usable: state.items > 0 && state.hp < maxHP(), action: "USAR", tag: "Consumível",
+      desc: "Restaura 48 PV do esquadrão. Ideal entre um confronto e outro." },
+    { id: "ether", cat: "consumable", name: "Extrato lunar", icon: "potionBlue", count: ether,
+      owned: ether > 0, usable: ether > 0 && state.en < 30, action: "USAR", tag: "Consumível",
+      desc: "Recarrega 12 EN para lançar habilidades elementais no campo." },
+    { id: "elixir", cat: "consumable", name: "Elixir estelar", icon: "potionPurple", count: elixir,
+      owned: elixir > 0, usable: elixir > 0 && (state.hp < maxHP() || state.en < 30), action: "USAR", tag: "Consumível",
+      desc: "Restaura toda a vitalidade e toda a energia do esquadrão." },
+  ];
+}
+function inventoryItems(hero) {
+  return [...equipmentItems(hero), ...materialItems(), ...consumableItems()];
+}
+function inventoryFiltered(custom) {
+  const all = inventoryItems(custom.hero);
+  const cats = [null, "equip", "material", "consumable"];
+  return cats[custom.tab] ? all.filter((i) => i.cat === cats[custom.tab]) : all;
+}
+function inventorySelected() {
+  const list = inventoryFiltered(ui.custom);
+  if (!list.length) return null;
+  if (ui.custom.index >= list.length) ui.custom.index = list.length - 1;
+  if (ui.custom.index < 0) ui.custom.index = 0;
+  return list[ui.custom.index] ?? null;
+}
+function setInventoryTab(tab) {
+  ui.custom.tab = Math.max(0, Math.min(3, tab));
+  ui.custom.index = 0;
+  tone(430 + tab * 40, 0.04, "triangle", 0.015);
+}
+function changeInventoryHero(dir) {
+  const team = state.team;
+  const at = team.indexOf(ui.custom.hero);
+  ui.custom.hero = team[(at + dir + team.length) % team.length];
+  ui.custom.index = 0;
+  tone(330 + ui.custom.hero * 45, 0.06, "triangle", 0.018);
+}
+function inventoryUse(item) {
+  if (!item) return;
+  const custom = ui.custom;
+  if (!item.usable) {
+    custom.message = item.cat === "material" ? "Material guardado para síntese."
+      : item.cat === "equip" ? "Este equipamento já está em uso." : "Nenhum efeito disponível agora.";
+    custom.messageUntil = clock + 1.8;
+    tone(180, 0.05, "square", 0.012);
+    return;
+  }
+  if (item.use === "tonic" || item.id === "tonic") {
+    if (state.items < 1 || state.hp >= maxHP()) return;
+    state.items--;
+    state.hp = Math.min(maxHP(), state.hp + 48);
+    custom.message = "Tônico solar usado: +48 PV.";
+  } else if (item.id === "ether") {
+    if ((state.ether ?? 0) < 1 || state.en >= 30) return;
+    state.ether = (state.ether ?? 0) - 1;
+    state.en = Math.min(30, state.en + 12);
+    custom.message = "Extrato lunar usado: +12 EN.";
+  } else if (item.id === "elixir") {
+    if ((state.elixir ?? 0) < 1) return;
+    state.elixir = (state.elixir ?? 0) - 1;
+    state.hp = maxHP();
+    state.en = 30;
+    custom.message = "Elixir estelar: vitalidade e energia restauradas.";
+  }
+  custom.messageUntil = clock + 2.2;
+  tone(520, 0.14, "triangle", 0.024);
+  save();
+}
+function inventoryAction() {
+  const item = inventorySelected();
+  if (item) inventoryUse(item);
+}
+function moveInventory(dx, dy) {
+  const list = inventoryFiltered(ui.custom);
+  if (!list.length) return;
+  const cols = ui.custom.cols || 8, rows = ui.custom.rows || 4;
+  let i = ui.custom.index + dx + dy * cols;
+  if (dx && (i < 0 || i >= list.length) && dy === 0) i = dy ? i : Math.max(0, Math.min(list.length - 1, i));
+  ui.custom.index = Math.max(0, Math.min(list.length - 1, i));
+  const start = ui.custom.start ?? 0, visible = cols * rows;
+  if (ui.custom.index < start) ui.custom.start = ui.custom.index;
+  else if (ui.custom.index >= start + visible) ui.custom.start = ui.custom.index - visible + 1;
+  tone(430, 0.03, "triangle", 0.01);
+}
+function inventoryKey(k, e) {
+  if (!ui?.custom || ui.custom.type !== "inventory") return;
+  if (["escape", "i", "b"].includes(k)) return close();
+  if (k === "tab") return setInventoryTab((ui.custom.tab + (e?.shiftKey ? 3 : 1)) % 4);
+  if (/^[1-4]$/.test(k)) return setInventoryTab(Number(k) - 1);
+  if (["arrowleft", "a"].includes(k)) return moveInventory(-1, 0);
+  if (["arrowright", "d"].includes(k)) return moveInventory(1, 0);
+  if (["arrowup", "w"].includes(k)) return moveInventory(0, -1);
+  if (["arrowdown", "s"].includes(k)) return moveInventory(0, 1);
+  if (["e", "enter", " "].includes(k)) return inventoryAction();
+  if (k === "z" || k === "[") return changeInventoryHero(-1);
+  if (k === "x" || k === "]") return changeInventoryHero(1);
+}
+function inventoryClick(p) {
+  const c = ui.custom, h = c.hits || {};
+  if (h.close && inRect(p, h.close)) return close();
+  if (h.tabs) for (const tab of h.tabs) if (inRect(p, tab)) return setInventoryTab(tab.i);
+  if (h.heroPrev && inRect(p, h.heroPrev)) return changeInventoryHero(-1);
+  if (h.heroNext && inRect(p, h.heroNext)) return changeInventoryHero(1);
+  if (h.action && inRect(p, h.action)) return inventoryAction();
+  if (h.cells) for (const cell of h.cells) if (inRect(p, cell)) {
+    if (c.index === cell.i) return inventoryAction();
+    c.index = cell.i;
+    tone(430, 0.035, "triangle", 0.012);
+    return;
+  }
+  if (h.equip) for (const eq of h.equip) if (inRect(p, eq)) {
+    const list = inventoryFiltered(c);
+    const idx = list.findIndex((it) => it.id === eq.id);
+    if (idx >= 0) { c.index = idx; tone(430, 0.035, "triangle", 0.012); }
+    return;
+  }
+}
+function invFrame(c, x, y, w, h) {
+  x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+  c.fillStyle = "#030916"; c.fillRect(x, y, w, h);
+  c.fillStyle = "#c99b52"; c.fillRect(x + 1, y + 1, w - 2, h - 2);
+  c.fillStyle = "#f0d18d"; c.fillRect(x + 2, y + 2, w - 4, 1); c.fillRect(x + 2, y + 2, 1, h - 4);
+  c.fillStyle = "#7d5a34"; c.fillRect(x + 2, y + h - 3, w - 4, 1); c.fillRect(x + w - 3, y + 2, 1, h - 4);
+  c.fillStyle = "#09162e"; c.fillRect(x + 3, y + 3, w - 6, h - 6);
+  c.fillStyle = "#132a4b"; c.fillRect(x + 3, y + 3, w - 6, 1);
+}
+function invSlot(c, x, y, w, h, selected = false) {
+  c.fillStyle = selected ? "#0c263e" : "#081832"; c.fillRect(x, y, w, h);
+  c.fillStyle = selected ? "#63e4ea" : "#3a4e75"; c.fillRect(x, y, w, 1); c.fillRect(x, y + h - 1, w, 1);
+  c.fillRect(x, y, 1, h); c.fillRect(x + w - 1, y, 1, h);
+  c.fillStyle = selected ? "#b8fbff" : "#263b60"; c.fillRect(x + 2, y + 2, w - 4, 1);
+  if (selected) {
+    c.fillStyle = "#a5f8ff";
+    c.fillRect(x - 1, y - 1, 4, 1); c.fillRect(x - 1, y - 1, 1, 4);
+    c.fillRect(x + w - 3, y - 1, 4, 1); c.fillRect(x + w, y - 1, 1, 4);
+    c.fillRect(x - 1, y + h - 4, 1, 4); c.fillRect(x - 1, y + h - 1, 4, 1);
+    c.fillRect(x + w - 3, y + h - 1, 4, 1); c.fillRect(x + w, y + h - 4, 1, 4);
+  }
+}
+function drawInventoryHero(c, hero, cx, feetY, scale) {
+  if (!IMG.heroes) return;
+  const w = Math.round(24 * scale), h = Math.round(32 * scale);
+  c.drawImage(IMG.heroes, 0, (hero * 2 + 1) * 32, 24, 32, Math.round(cx - w / 2), Math.round(feetY - h), w, h);
+}
+function drawInventoryPortrait(c, hero, cx, cy, size) {
+  if (!IMG.heroes) return;
+  drawInventoryHero(c, hero, cx, cy + size * 0.72, size / 32);
+}
+function drawInvIcon(c, icon, x, y, scale, alpha = 1) {
+  if (!icon) return;
+  c.save();
+  c.globalAlpha = alpha;
+  SR.drawSprite(c, "pkg.icon." + icon, Math.round(x), Math.round(y), { scale, queueOverhead: false });
+  c.restore();
+}
+function drawInventoryUI(c) {
+  if (!ui || ui.custom?.type !== "inventory") return;
+  const custom = ui.custom, W = VIEW_W, H = VIEW_H;
+  if (!Number.isInteger(custom.hero) || !state.team.includes(custom.hero)) custom.hero = activeLeader();
+  const hero = custom.hero, list = inventoryFiltered(custom);
+  const items = inventoryItems(hero);
+  const hits = { tabs: [], cells: [], equip: [] };
+  custom.hits = hits;
+  c.save();
+  SR.setPixelPerfect(c);
+  c.fillStyle = "#061027"; c.fillRect(0, 0, W, H);
+  // subtle starfield in the gaps
+  for (let i = 0; i < Math.ceil(W / 13); i++) {
+    c.fillStyle = i % 4 === 0 ? "#203861" : i % 4 === 1 ? "#122a4c" : "#0c1e3b";
+    c.fillRect((i * 67 + 11) % W, (i * 43 + 17) % H, i % 5 === 0 ? 2 : 1, 1);
+  }
+  const headerH = 28, footerH = 22, top = headerH + 6, bottom = H - footerH - 5, mainH = bottom - top;
+  // scenic header strip
+  const mapImg = IMG["world-v3-map"];
+  if (mapImg) c.drawImage(mapImg, 0, 0, mapImg.width, Math.round(mapImg.height * 0.34), 0, 0, W, headerH);
+  c.fillStyle = "rgba(4,11,29,0.61)"; c.fillRect(0, 0, W, headerH);
+  c.fillStyle = "rgba(8,20,46,0.74)"; c.fillRect(0, headerH - 10, W, 10);
+  c.fillStyle = "#e2ba70"; c.fillRect(0, headerH - 2, W, 1);
+  c.fillStyle = "#7f5c36"; c.fillRect(0, headerH - 1, W, 1);
+  const narrow = W < 540;
+  const titleScale = narrow ? 1 : 2;
+  drawText(c, "STAR RANGERS", narrow ? 10 : 18, narrow ? 10 : 6, "#ffe6a5", { scale: titleScale, shadowColor: "#050b1c" });
+  const subX = narrow ? 100 : 178;
+  drawDiamond(c, subX - 12, 14, "#7de7ea", 3);
+  drawDiamond(c, subX - 12, 14, "#ffffff", 1);
+  drawText(c, "INVENTÁRIO", subX, narrow ? 6 : 6, "#ffe0a0", { scale: 2, shadowColor: "#050b1c" });
+  hits.close = { x: W - 28, y: 4, w: 22, h: 20 };
+  c.fillStyle = "#08162e"; c.fillRect(hits.close.x, hits.close.y, 22, 20);
+  c.fillStyle = "#c99b52"; c.fillRect(hits.close.x, hits.close.y, 22, 1); c.fillRect(hits.close.x, hits.close.y + 19, 22, 1);
+  c.fillRect(hits.close.x, hits.close.y, 1, 20); c.fillRect(hits.close.x + 21, hits.close.y, 1, 20);
+  drawText(c, "X", hits.close.x + 11, hits.close.y + 6, "#f6dca4", { align: "center", shadow: false });
+  // panels
+  const leftW = narrow ? 60 : Math.min(160, Math.max(138, Math.floor(W * 0.2)));
+  const rightW = narrow ? 86 : Math.min(176, Math.max(150, Math.floor(W * 0.22)));
+  const leftX = 6, rightX = W - 6 - rightW;
+  const centerX = leftX + leftW + 5, centerW = rightX - 5 - centerX;
+  invFrame(c, leftX, top, leftW, mainH);
+  invFrame(c, centerX, top, centerW, mainH);
+  invFrame(c, rightX, top, rightW, mainH);
+  // ----- left: hero + equipment -----
+  const color = SKILL_COLORS[hero];
+  if (!narrow) {
+    drawText(c, names[hero].toUpperCase(), leftX + 9, top + 8, "#ffe5a9");
+    const nx = leftX + 9 + textWidth(names[hero].toUpperCase()) + 4;
+    drawText(c, "· " + elements[hero].toUpperCase(), nx, top + 8, color);
+    c.fillStyle = "#1e3659"; c.fillRect(leftX + 6, top + 18, leftW - 12, 1);
+    const eq = equipmentItems(hero);
+    const box = 30, bxL = leftX + 8, bxR = leftX + leftW - box - 8;
+    const startY = top + 27;
+    for (let i = 0; i < 3; i++) {
+      for (const [col, fx] of [[i, bxL], [i + 3, bxR]]) {
+        const item = eq[col], by = startY + i * (box + 5);
+        invSlot(c, fx, by, box, box);
+        drawInvIcon(c, item.gearIcon, fx + box / 2, by + box / 2, 1.25);
+        hits.equip.push({ x: fx, y: by, w: box, h: box, id: item.id });
+      }
+    }
+    const heroCx = leftX + leftW / 2;
+    const platformY = top + mainH - 37;
+    // pedestal / halo
+    c.save();
+    c.globalAlpha = 0.3; c.fillStyle = color; c.fillRect(heroCx - 27, platformY, 54, 9);
+    c.globalAlpha = 1;
+    c.fillStyle = "#8c6c43"; c.fillRect(heroCx - 25, platformY, 50, 2);
+    c.fillStyle = color; c.fillRect(heroCx - 19, platformY + 3, 38, 2);
+    c.fillStyle = "#1d355c"; c.fillRect(heroCx - 22, platformY + 6, 44, 2);
+    c.restore();
+    drawInventoryHero(c, hero, heroCx, platformY, Math.min(2.05, (mainH - 58) / 32));
+    drawText(c, `NV ${level()}`, heroCx, top + mainH - 20, "#ffd992", { align: "center" });
+    // tiny team chevrons / switch buttons
+    hits.heroPrev = { x: leftX + 5, y: top + 20, w: 15, h: 15 };
+    hits.heroNext = { x: leftX + leftW - 20, y: top + 20, w: 15, h: 15 };
+    drawText(c, "<", leftX + 11, top + 24, state.team.length > 1 ? "#c8d9ee" : "#405272", { shadow: false });
+    drawText(c, ">", leftX + leftW - 14, top + 24, state.team.length > 1 ? "#c8d9ee" : "#405272", { shadow: false });
+  } else {
+    drawText(c, names[hero].toUpperCase(), leftX + leftW / 2, top + 7, "#ffe5a9", { align: "center" });
+    drawText(c, elements[hero].toUpperCase().slice(0, 5), leftX + leftW / 2, top + 17, color, { align: "center" });
+    c.fillStyle = "#1e3659"; c.fillRect(leftX + 5, top + 26, leftW - 10, 1);
+    drawInventoryPortrait(c, hero, leftX + leftW / 2, top + 36, 42);
+    drawText(c, `NV ${level()}`, leftX + leftW / 2, top + 88, "#ffd992", { align: "center" });
+    hits.heroPrev = { x: leftX + 3, y: top + 31, w: 14, h: 20 };
+    hits.heroNext = { x: leftX + leftW - 17, y: top + 31, w: 14, h: 20 };
+    drawText(c, "<", leftX + 7, top + 37, state.team.length > 1 ? "#c8d9ee" : "#405272", { shadow: false });
+    drawText(c, ">", leftX + leftW - 12, top + 37, state.team.length > 1 ? "#c8d9ee" : "#405272", { shadow: false });
+  }
+  // ----- center: tabs + inventory grid -----
+  const tabLabels = narrow ? INV_TABS_SHORT : INV_TABS;
+  const tabGap = 3, tabH = 17, tabsW = centerW - 12, tabW = Math.floor((tabsW - tabGap * 3) / 4);
+  const tabY = top + 7, tabX = centerX + 6;
+  for (let i = 0; i < 4; i++) {
+    const x = tabX + i * (tabW + tabGap), active = i === custom.tab;
+    c.fillStyle = active ? "#d7ad65" : "#0a1c39"; c.fillRect(x, tabY, tabW, tabH);
+    c.fillStyle = active ? "#ffe4a8" : "#3f547c"; c.fillRect(x, tabY, tabW, 1);
+    c.fillRect(x, tabY, 1, tabH); c.fillRect(x + tabW - 1, tabY, 1, tabH);
+    c.fillStyle = active ? "#a67b46" : "#293c61"; c.fillRect(x, tabY + tabH - 1, tabW, 1);
+    if (!active) { c.fillStyle = "#152b4e"; c.fillRect(x + 1, tabY + 1, tabW - 2, 1); }
+    const label = tabLabels[i];
+    drawText(c, label, x + Math.floor(tabW / 2), tabY + 5, active ? "#2a2130" : "#c8d7ee",
+      { align: "center", shadow: false });
+    hits.tabs.push({ x, y: tabY, w: tabW, h: tabH, i });
+  }
+  const gridX = centerX + 6, gridY = tabY + tabH + 6;
+  const gridW = centerW - 12, gridH = bottom - gridY - 6;
+  const cols = narrow ? 4 : 8;
+  const gap = narrow ? 3 : 4;
+  const rows = narrow ? 5 : 4;
+  const cellW = Math.floor((gridW - gap * (cols - 1)) / cols);
+  const cellH = Math.min(44, Math.floor((gridH - gap * (rows - 1)) / rows));
+  custom.cols = cols; custom.rows = rows;
+  if (custom.index >= list.length) custom.index = Math.max(0, list.length - 1);
+  const visible = cols * rows;
+  const start = Math.max(0, Math.min(Math.max(0, list.length - visible), custom.start ?? 0));
+  custom.start = custom.index < start ? custom.index : custom.index >= start + visible ? custom.index - visible + 1 : start;
+  const first = custom.start;
+  for (let r = 0; r < rows; r++) {
+    for (let col = 0; col < cols; col++) {
+      const idx = first + r * cols + col;
+      const x = gridX + col * (cellW + gap), y = gridY + r * (cellH + gap);
+      const item = list[idx];
+      const selected = idx === custom.index && !!item;
+      invSlot(c, x, y, cellW, cellH, selected);
+      if (item) {
+        const alpha = item.count > 0 ? 1 : 0.28;
+        const iconScale = Math.min(1.45, Math.max(0.85, (Math.min(cellW, cellH) - 10) / 18));
+        drawInvIcon(c, item.icon, x + cellW / 2, y + cellH / 2 - 1, iconScale, alpha);
+        if (item.cat !== "equip" && item.count > 0) {
+          c.fillStyle = "rgba(4,10,24,0.78)"; c.fillRect(x + cellW - 15, y + cellH - 10, 14, 9);
+          drawText(c, String(item.count), x + cellW - 3, y + cellH - 8, "#fff0c6", { align: "right", shadow: false });
+        }
+        if ((item.cat === "consumable" || item.cat === "material") && item.count <= 0)
+          drawText(c, "0", x + cellW - 4, y + cellH - 8, "#62728d", { align: "right", shadow: false });
+        hits.cells.push({ x, y, w: cellW, h: cellH, i: idx });
+      }
+    }
+  }
+  // scroll marker if needed
+  if (list.length > visible) {
+    const trackX = gridX + gridW - 2, trackY = gridY, trackH = rows * (cellH + gap) - gap;
+    c.fillStyle = "#132443"; c.fillRect(trackX, trackY, 3, trackH);
+    const thumbH = Math.max(8, Math.round(trackH * visible / list.length));
+    const thumbY = trackY + Math.round((trackH - thumbH) * (first / Math.max(1, list.length - visible)));
+    c.fillStyle = "#8a724d"; c.fillRect(trackX, thumbY, 3, thumbH);
+  }
+  // ----- right: selected item detail -----
+  const item = inventorySelected();
+  if (item) {
+    const tagCol = item.tag === "Material raro" ? "#8ee8ec" : item.tag === "Equipamento" ? "#ffe3a2" : "#b8e5f2";
+    drawText(c, truncateText(item.name.toUpperCase(), rightW - 16), rightX + Math.floor(rightW / 2), top + 9, "#ffe4a3", { align: "center" });
+    c.fillStyle = "#1d365a"; c.fillRect(rightX + 8, top + 20, rightW - 16, 1);
+    const pvX = rightX + 8, pvY = top + 26, pvW = rightW - 16, pvH = Math.min(102, Math.max(62, Math.floor(mainH * 0.43)));
+    invSlot(c, pvX, pvY, pvW, pvH, false);
+    c.fillStyle = "#0a2140"; c.fillRect(pvX + 3, pvY + 3, pvW - 6, pvH - 6);
+    // pixel sparkles around the preview
+    for (const [sx, sy, c2] of [[0.2, 0.25, "#8cecf2"], [0.8, 0.3, "#ffe6a0"], [0.16, 0.74, "#ffe6a0"], [0.83, 0.7, "#8cecf2"]]) {
+      drawDiamond(c, pvX + Math.round(pvW * sx), pvY + Math.round(pvH * sy), c2, 1);
+      c.fillStyle = "#ffffff"; c.fillRect(pvX + Math.round(pvW * sx), pvY + Math.round(pvH * sy), 1, 1);
+    }
+    const bigScale = Math.min(3.8, Math.max(1.8, (Math.min(pvW, pvH) - 18) / 18));
+    drawInvIcon(c, item.icon, pvX + pvW / 2, pvY + pvH / 2, bigScale, item.count > 0 ? 1 : 0.4);
+    const tagY = pvY + pvH + 10;
+    drawDiamond(c, rightX + 14, tagY + 3, "#7fe1e7", 1);
+    drawDiamond(c, rightX + rightW - 14, tagY + 3, "#7fe1e7", 1);
+    drawText(c, truncateText(item.tag, rightW - 34), rightX + Math.floor(rightW / 2), tagY, tagCol, { align: "center" });
+    const descY = tagY + 15;
+    const desc = wrapLines(item.desc, rightW - 14, 1).slice(0, narrow ? 4 : 5);
+    desc.forEach((ln, i) => drawText(c, ln, rightX + 7, descY + i * 9, "#d1def0"));
+    if (item.cat !== "equip") {
+      drawText(c, `Qtd. ${item.count}`, rightX + 8, bottom - 40, "#a9c4de");
+    }
+    const action = item.action || "USAR";
+    const actionY = bottom - 22;
+    hits.action = { x: rightX + 8, y: actionY, w: rightW - 16, h: 15 };
+    const can = item.usable;
+    c.fillStyle = can ? "#d6ac66" : "#0a1a34"; c.fillRect(hits.action.x, actionY, hits.action.w, 15);
+    c.fillStyle = can ? "#ffe4ac" : "#32486e"; c.fillRect(hits.action.x, actionY, hits.action.w, 1);
+    c.fillRect(hits.action.x, actionY + 14, hits.action.w, 1);
+    drawText(c, action, rightX + Math.floor(rightW / 2), actionY + 4, can ? "#2a2331" : "#8c9ab5",
+      { align: "center", shadow: false });
+  }
+  // ----- footer: capacity, hints, coins -----
+  const fy = H - footerH;
+  c.fillStyle = "#06112a"; c.fillRect(0, fy, W, footerH);
+  c.fillStyle = "#d2a55f"; c.fillRect(0, fy, W, 1);
+  c.fillStyle = "#785633"; c.fillRect(0, fy + 1, W, 1);
+  const used = items.filter((i) => i.count > 0).length;
+  drawInvIcon(c, "chest", 18, fy + 11, 1.15);
+  drawText(c, "MOCHILA", 31, fy + 8, "#ffe1a2");
+  drawText(c, `${used}/40`, 31 + 9 * 6 + 10, fy + 8, "#8de9ed");
+  const msg = custom.message && clock < (custom.messageUntil ?? 0) ? custom.message : null;
+  if (msg && W >= 560) drawText(c, truncateText(msg, 248), Math.floor(W / 2), fy + 8, "#8de9ed", { align: "center", shadow: false });
+  else if (!narrow && W >= 520) drawText(c, "[TAB] ABA  ·  [E] USAR  ·  [I] FECHAR", Math.floor(W / 2) - 36, fy + 8, "#8196b4", { align: "center", shadow: false });
+  const coinText = String(state.coins).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  drawInvIcon(c, "coin", W - 54, fy + 11, 1.05);
+  drawText(c, coinText, W - 12, fy + 8, "#ffe5a7", { align: "right" });
+  c.restore();
+}
 function bag() {
-  if (!state || fight || (ui && ui.type === "modal" && !$("#modal").hidden)) return;
-  modal(
-    "Mochila de Ari",
-    `Nível ${level()} · ${state.xp} EXP · ${state.coins} créditos · ${state.items} tônicos. Vitalidade: ${state.hp}/${maxHP()}. Energia: ${state.en}/30. Equipe: ${state.team.map((i) => names[i]).join(", ")}.`,
-    [
-      [
-        "Usar tônico",
-        () => {
-          state.items--;
-          state.hp = Math.min(maxHP(), state.hp + 48);
-          save();
-          bag();
-        },
-        state.items < 1 || state.hp >= maxHP(),
-      ],
-      [
-        "Diário",
-        () =>
-          modal(
-            "Diário estelar",
-            `${regions[state.map]} — ${tasks[state.step]} Cristais afinados: ${state.runes.length}/3.`,
-            [["Voltar", bag]],
-          ),
-      ],
-      [
-        "Som: " + (muted ? "off" : "on"),
-        () => {
-          sound(muted);
-          bag();
-        },
-      ],
-      ["Tela inicial", title],
-      ["Mapa-múndi", openWorldMap],
-      ["Fechar", close],
-    ],
-  );
+  if (!state || fight || ui) return;
+  keys.clear();
+  modal("Inventário", "Mochila de Star Rangers.", [["Fechar", close]]);
+  ui.custom = {
+    type: "inventory", tab: 0, hero: activeLeader(), index: 0, start: 0,
+    cols: 8, rows: 4, hits: {}, message: "", messageUntil: 0,
+  };
+  tone(490, 0.06, "triangle", 0.02);
 }
 $("#bag").onclick = bag;
 function change(map, x, y) {
@@ -1095,84 +1504,476 @@ function registerExpeditionEntries() {
     }, key);
   }
 }
-// ---------- optional field monsters (visible roaming battles) ----------
+// ---------- real-time field combat: rays, elemental skills, enemy shots ----------
+function resetFieldCombat() {
+  fieldBolts = [];
+  fieldEnemyShots = [];
+  fieldZones = [];
+  fieldParts = [];
+  fieldBeams = [];
+  fieldTexts = [];
+  fieldToasts = [];
+  fieldCombat = { rayReady: 0, skillReady: {}, shieldUntil: -1, lastHurt: -99, lastSkill: -99, hpAcc: 0, enAcc: 0 };
+}
+function toast(text, col = "#ffe3a0", life = 2.4) {
+  fieldToasts.push({ text, col, t: clock, life });
+  if (fieldToasts.length > 3) fieldToasts.shift();
+}
+function fieldText(x, y, text, col = "#fff0c0", life = 0.75) {
+  fieldTexts.push({ x, y, text, col, t: clock, life });
+}
+function spawnFieldParts(x, y, col, count = 8, speed = 55) {
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + (x * 0.013 + y * 0.017);
+    const s = speed * (0.45 + ((i * 7) % 5) / 8);
+    fieldParts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, col, t: clock, life: 0.35 + (i % 3) * 0.08, size: i % 3 ? 2 : 3 });
+  }
+}
+function activeLeader() {
+  if (!state?.team?.length) return 0;
+  if (!Number.isInteger(state.leader) || !state.team.includes(state.leader)) state.leader = state.team[0];
+  return state.leader;
+}
+function cycleLeader() {
+  const team = state.team;
+  const at = team.indexOf(activeLeader());
+  state.leader = team[(at + 1) % team.length];
+  toast(`Líder: ${names[state.leader]} · ${elements[state.leader]}`, SKILL_COLORS[state.leader]);
+  tone(360 + state.leader * 55, 0.07, "triangle", 0.022);
+  save();
+}
+function terrainSolid(x, y) {
+  const b = SR.getBounds(sceneMapId()) || { minX: 10, minY: 50, maxX: 550, maxY: 610 };
+  if (x < b.minX || y < b.minY || x > b.maxX || y > b.maxY) return true;
+  return blocks.some((r) => x + 2 > r.x && x - 2 < r.x + r.w && y > r.y && y - 2 < r.y + r.h);
+}
+function raycastTerrain(ox, oy, dx, dy, maxDist) {
+  for (let d = 5; d <= maxDist; d += 4) if (terrainSolid(ox + dx * d, oy + dy * d)) return Math.max(0, d - 4);
+  return maxDist;
+}
+function nearestActiveMob(x, y, maxDist = 180) {
+  let best = null, bd = maxDist;
+  for (const m of fieldMobs) {
+    if (!m.active) continue;
+    const d = Math.hypot(m.x - x, m.y - 12 - y);
+    if (d < bd) { bd = d; best = m; }
+  }
+  return best;
+}
+function facingVector() {
+  return heroDir === 1 ? [-1, 0] : heroDir === 2 ? [1, 0] : heroDir === 3 ? [0, -1] : [0, 1];
+}
+function gearCount(hero) {
+  return (state.gear?.[hero] ?? ["weapon", "armor", "helm", "boots", "amulet", "ring"]).length;
+}
+const MOB_RESOURCES = { city: "Núcleo de cobre", lab: "Circuito lunar", forest: "Cristal da clareira", temple: "Poeira estelar", fortress: "Obsidiana sombria" };
 function initFieldMobs() {
   promptMob = null;
-  if (state.room) {
-    fieldMobs = [];
-    return;
-  }
-  fieldMobs = FIELD_MOBS.filter((m) => m.map === state.map).map((m) => ({
-    ...m,
-    active: true,
-    respawnAt: 0,
-    phase: m.x * 0.031 + m.y * 0.017,
-  }));
+  fieldMobs = [];
+  resetFieldCombat();
+  if (state.room) return;
+  const mapId = MAP_FILES[state.map];
+  const ready = (id) => (expeditionData().ready[id] ?? 0) <= Date.now();
+  const add = (id, x, y, kind, lvl, name, rank = "Comum", resource = "Fragmento de cristal", sprite = null, respawn = 45) => {
+    const tier = Math.max(0, ["Comum", "Raro", "Elite", "Chefe"].indexOf(rank));
+    const maxHp = 24 + kind * 7 + lvl * 6 + tier * 34;
+    const active = ready(id);
+    fieldMobs.push({ id, mapId, kind, x, y, homeX: x, homeY: y, lvl, name, rank, tier, resource, respawn,
+      sprite: sprite ?? `pkg.mob.${kind}`, bigSprite: String(sprite ?? "").startsWith("pkg.monster."), active, hp: active ? maxHp : 0, maxHp, aggro: false,
+      phase: x * 0.031 + y * 0.017, hitAt: -9, stunUntil: -1, nextAttack: clock + 1.2,
+      casts: 0, moving: false, respawnAt: 0 });
+  };
+  for (const m of FIELD_MOBS.filter((m) => m.map === state.map))
+    add(m.id, m.x, m.y, m.kind, m.lvl, m.name, "Comum", "Fragmento de cristal", null, 45);
   if (state.map === 2) {
-    for (const [key, x, y, spare, kind, lvl, name, rank, respawn] of SR.getMap("forest").southMobs ?? []) {
-      const id = `forest:south:${key}`;
-      fieldMobs.push({ id, x, y, kind, lvl, name, rank, respawn,
-        sprite: `pkg.monster.spare.${spare}`, resource: "Cristal da clareira",
-        active: (expeditionData().ready[id] ?? 0) <= Date.now(), phase: x * 0.014 + y * 0.018 });
-    }
+    for (const [key, x, y, spare, kind, lvl, name, rank, respawn] of SR.getMap("forest").southMobs ?? [])
+      add(`forest:south:${key}`, x, y, kind, lvl, name, rank, "Cristal da clareira", `pkg.monster.spare.${spare}`, respawn);
   }
+  for (const [key, x, y, kind, lvl, name, rank, sprite, respawn] of SR.getMap(mapId).extraMobs ?? [])
+    add(`${mapId}:extra:${key}`, x, y, kind, lvl, name, rank, MOB_RESOURCES[mapId] ?? "Fragmento de cristal", sprite, respawn);
   const region = expeditionArea();
-  if (!region) return;
-  for (const [i, [x, y, kind, name, rank, respawn]] of region.mobs.entries()) {
-    const id = `${MAP_FILES[state.map]}:mob:${i}`;
-    fieldMobs.push({ id, x, y, kind, rank, respawn, name: `${name} · ${rank}`,
-      lvl: region.level + Math.max(0, i - 1), active: (expeditionData().ready[id] ?? 0) <= Date.now(),
-      phase: i * .7, resource: region.resource });
+  if (region) {
+    for (const [i, mob] of (region.mobs ?? []).entries()) {
+      const [x, y, kind, name, rank, respawn, sprite] = mob;
+      add(`${mapId}:mob:${i}`, x, y, kind, region.level + Math.max(0, i - 1), name, rank, region.resource, sprite ?? null, respawn);
+    }
   }
 }
 function nearMob() {
   if (state.room || mode !== "world" || ui) return null;
-  let best = null,
-    bd = 27;
+  let best = null, bd = 44;
   for (const m of fieldMobs) {
     if (!m.active) continue;
     const d = Math.hypot(state.x - m.x, state.y - m.y);
-    if (d < bd) {
-      bd = d;
-      best = m;
-    }
+    if (d < bd) { bd = d; best = m; }
   }
   return best;
 }
-function fightMob(mob) {
-  if (!mob || !mob.active || mode !== "world") return;
-  tone(392, 0.09, "square");
-  battle(`${mob.name} · Nv.${mob.lvl}`, mob.kind, () => {
-    mob.active = false;
-    mob.respawnAt = clock + 45;
-  });
-  fight.sprite = mob.sprite;
-  if (mob.rank) {
-    const tier = ["Comum", "Raro", "Elite", "Chefe"].indexOf(mob.rank);
-    fight.expedition = { mob, bonus: tier * 9, damage: tier * 2,
-      material: tier ? `${mob.resource} · ${mob.rank}` : mob.resource };
-    fight.hp = fight.max += tier * 21;
+function hitFieldMob(mob, amount, hero = activeLeader(), opts = {}) {
+  if (!mob || !mob.active) return 0;
+  const crit = !opts.noCrit && Math.random() < 0.12;
+  const dmg = Math.max(1, Math.round(amount * (1 + gearCount(hero) * 0.03) * (crit ? 1.45 : 1)));
+  mob.hp = Math.max(0, mob.hp - dmg);
+  mob.hitAt = clock;
+  mob.aggro = true;
+  if (opts.stun) mob.stunUntil = Math.max(mob.stunUntil, clock + opts.stun);
+  fieldText(mob.x + (Math.random() - 0.5) * 8, mob.y - 36, (crit ? "!" : "") + dmg, crit ? "#fff2a8" : (SKILL_COLORS[hero] ?? "#ffe0a0"));
+  spawnFieldParts(mob.x, mob.y - 14, SKILL_COLORS[hero] ?? "#ffe0a0", 7, 55);
+  tone(520 + hero * 42, 0.045, "square", 0.018);
+  if (mob.hp <= 0) defeatFieldMob(mob);
+  return dmg;
+}
+function defeatFieldMob(mob) {
+  mob.active = false;
+  mob.aggro = false;
+  mob.respawnAt = clock + mob.respawn;
+  const data = expeditionData();
+  data.ready[mob.id] = Date.now() + mob.respawn * 1000;
+  const key = mob.tier > 0 ? `${mob.resource} · ${mob.rank}` : mob.resource;
+  bagMaterial(key, 1);
+  const xp = 9 + mob.kind * 4 + mob.lvl * 2 + mob.tier * 11;
+  const coins = 2 + Math.floor(mob.lvl / 2) + mob.tier * 2;
+  state.xp += xp;
+  state.coins += coins;
+  spawnFieldParts(mob.x, mob.y - 14, "#ffe09c", 18, 95);
+  fieldText(mob.x, mob.y - 50, `+${xp} EXP  +${coins}`, "#ffe08a", 1.25);
+  toast(`${mob.name} derrotado · ${key} +1`, "#ffe3a0", 2.5);
+  tone(660, 0.16, "triangle", 0.028);
+  save();
+}
+function fieldDefeat() {
+  state.hp = maxHP();
+  state.en = 30;
+  const id = MAP_FILES[state.map];
+  const [ax, ay] = WORLD.regions[id]?.anchor ?? travelAnchors[id] ?? [286, 184];
+  state.x = ax; state.y = ay;
+  fieldBolts = []; fieldEnemyShots = []; fieldZones = []; fieldBeams = [];
+  for (const m of fieldMobs) { m.aggro = false; m.x = m.homeX; m.y = m.homeY; m.nextAttack = clock + 1.8; }
+  effect = { kind: "fade", at: clock };
+  toast("O prisma protegeu a equipe. Você recuou para a entrada.", "#ffd4a2", 3);
+  save();
+}
+function hurtPlayer(amount) {
+  const shield = fieldCombat.shieldUntil > clock;
+  const dmg = Math.max(1, Math.round(amount * (shield ? 0.35 : 1)));
+  fieldCombat.lastHurt = clock;
+  state.hp = Math.max(0, state.hp - dmg);
+  fieldText(state.x + (Math.random() - 0.5) * 8, state.y - 30, "-" + dmg, "#ff9d91", 0.8);
+  spawnFieldParts(state.x, state.y - 10, "#ff9d91", 6, 45);
+  tone(150, 0.08, "square", 0.018);
+  if (state.hp <= 0) fieldDefeat();
+}
+function castFieldRay(targetMob = null, worldTarget = null) {
+  if (mode !== "world" || ui || fight || clock < fieldCombat.rayReady) return false;
+  const hero = activeLeader();
+  const ox = state.x, oy = state.y - 13;
+  let dx, dy;
+  if (targetMob?.active) { dx = targetMob.x - ox; dy = targetMob.y - 12 - oy; }
+  else if (worldTarget) { dx = worldTarget.x - ox; dy = worldTarget.y - 16 - oy; }
+  else {
+    const auto = nearestActiveMob(ox, oy, 175);
+    if (auto) { dx = auto.x - ox; dy = auto.y - 12 - oy; }
+    else [dx, dy] = facingVector();
+  }
+  let len = Math.hypot(dx, dy) || 1;
+  dx /= len; dy /= len;
+  if (Math.abs(dx) >= Math.abs(dy)) heroDir = dx < 0 ? 1 : 2; else heroDir = dy < 0 ? 3 : 0;
+  const wallDist = raycastTerrain(ox, oy, dx, dy, 185);
+  let hit = null, bestT = wallDist + 6;
+  for (const m of fieldMobs) {
+    if (!m.active) continue;
+    const t = (m.x - ox) * dx + (m.y - 12 - oy) * dy;
+    if (t < 0 || t > bestT + 6) continue;
+    const perp = Math.hypot(m.x - (ox + dx * t), m.y - 12 - (oy + dy * t));
+    if (perp <= (m.tier >= 2 ? 23 : 18) && t < bestT) { bestT = t; hit = m; }
+  }
+  if (targetMob?.active && !hit) {
+    const t = Math.hypot(targetMob.x - ox, targetMob.y - 12 - oy);
+    if (t < 185 && t <= wallDist + 26) { hit = targetMob; bestT = t; }
+  }
+  const dist = Math.min(wallDist, bestT);
+  const ex = ox + dx * dist, ey = oy + dy * dist;
+  fieldBeams.push({ sx: ox, sy: oy, ex, ey, col: SKILL_COLORS[hero], start: clock, life: 0.18, seed: Math.random() * 20, hero });
+  spawnFieldParts(ex, ey, SKILL_COLORS[hero], hit ? 6 : 3, 42);
+  if (hit) hitFieldMob(hit, 10 + level() * 2 + (hero === 3 ? 3 : 0), hero);
+  fieldCombat.rayReady = clock + 0.22;
+  tone(480 + hero * 55, 0.055, "square", 0.02);
+  return true;
+}
+function addEnemyShot(x, y, dx, dy, speed, damage, color, radius = 3) {
+  fieldEnemyShots.push({ x, y, vx: dx * speed, vy: dy * speed, life: 3.6, damage, color, r: radius, start: clock });
+}
+function mobAttack(mob, dx, dy, dist) {
+  const tier = mob.tier;
+  mob.casts++;
+  if (tier >= 2 && mob.casts % 3 === 0) {
+    const radius = 25 + tier * 5;
+    fieldZones.push({ x: state.x, y: state.y + 4, r: radius, start: clock, delay: 0.64,
+      damage: 7 + mob.lvl * 0.65 + tier * 3,
+      color: mob.kind === 3 ? "#8ddcff" : mob.kind === 1 ? "#e99aff" : mob.kind === 2 ? "#ffb57f" : "#ffd77f", done: false });
+    fieldText(mob.x, mob.y - 56, "!!", "#ffd47a", 0.7);
+    if (tier >= 3) {
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + 0.25;
+        addEnemyShot(mob.x, mob.y - 12, Math.cos(a), Math.sin(a), 78 + tier * 8, 4 + mob.lvl * 0.35, "#ffb37f", 3);
+      }
+    }
+    tone(130, 0.17, "sawtooth", 0.02);
+    return;
+  }
+  const sx = mob.x, sy = mob.y - 12;
+  if (mob.kind === 1) {
+    for (const a of [-0.3, 0, 0.3]) {
+      const rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a);
+      addEnemyShot(sx, sy, rx, ry, 96 + tier * 8, 3 + mob.lvl * 0.38 + tier, "#dc9dff", 3);
+    }
+  } else if (mob.kind === 2) {
+    addEnemyShot(sx, sy, dx, dy, 82 + tier * 7, 6 + mob.lvl * 0.5 + tier * 1.4, "#ca9d77", 5);
+  } else if (mob.kind === 3) {
+    addEnemyShot(sx, sy, dx, dy, 126 + tier * 7, 5 + mob.lvl * 0.45 + tier * 1.5, "#8bd9ff", 3);
+  } else {
+    addEnemyShot(sx, sy, dx, dy, 102 + tier * 8, 4 + mob.lvl * 0.45 + tier * 1.2, "#ffb479", 3);
+  }
+  tone(250 + mob.kind * 45, 0.06, "triangle", 0.013);
+}
+function castFieldSkill(hero = activeLeader()) {
+  if (mode !== "world" || ui || fight) return false;
+  hero = Number(hero);
+  if (!state.team.includes(hero)) {
+    showSkillInfo(hero);
+    return false;
+  }
+  if (state.room) { toast("Habilidades de campo só funcionam ao ar livre.", "#bfcbe4"); return false; }
+  state.leader = hero;
+  const readyAt = fieldCombat.skillReady[hero] ?? 0;
+  if (clock < readyAt) return false;
+  if (state.en < 4) { toast("Energia insuficiente (4 EN).", "#ffb7ad", 1.2); tone(160, 0.08, "square", 0.02); return false; }
+  state.en -= 4;
+  fieldCombat.lastSkill = clock;
+  fieldCombat.skillReady[hero] = clock + 1.05;
+  const ox = state.x, oy = state.y - 14;
+  const target = nearestActiveMob(ox, oy, 200);
+  let dx, dy;
+  if (target) { dx = target.x - ox; dy = target.y - 12 - oy; }
+  else [dx, dy] = facingVector();
+  let len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+  if (Math.abs(dx) >= Math.abs(dy)) heroDir = dx < 0 ? 1 : 2; else heroDir = dy < 0 ? 3 : 0;
+  toast(`${names[hero]} · ${powers[hero]}`, SKILL_COLORS[hero], 1.35);
+  if (hero === 0) {
+    fieldBolts.push({ kind: "fire", x: ox, y: oy, vx: dx * 235, vy: dy * 235, life: 1.35, t0: clock,
+      damage: 24 + level() * 3, hero, r: 6 });
+    tone(330, 0.17, "sawtooth", 0.027);
+  } else if (hero === 1) {
+    for (const a of [-0.2, 0, 0.2]) {
+      fieldBolts.push({ kind: "ice", x: ox, y: oy, vx: (dx * Math.cos(a) - dy * Math.sin(a)) * 285,
+        vy: (dx * Math.sin(a) + dy * Math.cos(a)) * 285, life: 0.8, t0: clock,
+        damage: 14 + level() * 2, hero, r: 4, stun: 0.7 });
+    }
+    tone(720, 0.13, "triangle", 0.025);
+  } else if (hero === 2) {
+    for (let i = 0; i < 3; i++) {
+      fieldBolts.push({ kind: "nature", homing: true, x: ox, y: oy, vx: dx * 190, vy: dy * 190, life: 1.7, t0: clock,
+        damage: 15 + level() * 2, hero, r: 5, targetId: target?.id ?? null, side: i - 1 });
+    }
+    tone(470, 0.13, "triangle", 0.025);
+  } else if (hero === 3) {
+    // Chain lightning can jump between nearby enemies.
+    const chain = [];
+    let cur = target;
+    const seen = new Set();
+    while (cur && chain.length < 3) {
+      chain.push(cur);
+      seen.add(cur.id);
+      const from = cur;
+      cur = fieldMobs.filter((m) => m.active && !seen.has(m.id) && Math.hypot(m.x - from.x, m.y - from.y) < 112)
+        .sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y))[0];
+    }
+    if (chain.length) {
+      const wallDist = raycastTerrain(ox, oy, dx, dy, 190);
+      let px = ox, py = oy;
+      chain.forEach((m, i) => {
+        const wall = i === 0 ? Math.min(Math.hypot(m.x - ox, m.y - 12 - oy), wallDist + 20) : Math.hypot(m.x - px, m.y - 12 - py);
+        const ang = Math.atan2(m.y - 12 - py, m.x - px);
+        const ex = i === 0 && wall < Math.hypot(m.x - ox, m.y - 12 - oy) ? ox + Math.cos(ang) * wall : m.x;
+        const ey = i === 0 && wall < Math.hypot(m.x - ox, m.y - 12 - oy) ? oy + Math.sin(ang) * wall : m.y - 12;
+        fieldBeams.push({ sx: px, sy: py, ex, ey, col: SKILL_COLORS[3], start: clock, life: 0.23, seed: Math.random() * 20, hero });
+        if (i > 0 || wall >= Math.hypot(m.x - ox, m.y - 12 - oy)) hitFieldMob(m, (18 + level() * 2.5) * Math.pow(0.68, i), hero, { noCrit: i > 0 });
+        px = m.x; py = m.y - 12;
+      });
+    } else {
+      const wallDist = raycastTerrain(ox, oy, dx, dy, 185);
+      fieldBeams.push({ sx: ox, sy: oy, ex: ox + dx * wallDist, ey: oy + dy * wallDist, col: SKILL_COLORS[3], start: clock, life: 0.23, seed: Math.random() * 20, hero });
+    }
+    tone(760, 0.16, "square", 0.028);
+  } else if (hero === 4) {
+    const heal = Math.min(24, maxHP() - state.hp);
+    state.hp = Math.min(maxHP(), state.hp + 24);
+    fieldCombat.shieldUntil = clock + 2.6;
+    fieldText(ox, state.y - 34, `+${heal}`, "#9ef4c9", 1);
+    spawnFieldParts(ox, state.y - 10, "#9ef4c9", 12, 52);
+    for (let i = 0; i < 3; i++) {
+      fieldBolts.push({ kind: "light", homing: true, x: ox, y: oy, vx: dx * 200, vy: dy * 200, life: 1.6, t0: clock,
+        damage: 13 + level() * 2, hero, r: 5, targetId: target?.id ?? null, side: i - 1 });
+    }
+    tone(600, 0.18, "triangle", 0.027);
+  }
+  return true;
+}
+function explodeFieldBolt(p, hitMob = null) {
+  if (p.kind === "fire") {
+    const close = fieldMobs.filter((m) => m.active && Math.hypot(m.x - p.x, m.y - p.y) < 40);
+    for (const m of close) hitFieldMob(m, p.damage * (m === hitMob ? 1 : 0.7), p.hero, { noCrit: m !== hitMob });
+    spawnFieldParts(p.x, p.y, "#ff9b57", 22, 100);
+    spellPulse(p.x, p.y, 40, "#ffb168");
+    tone(190, 0.19, "sawtooth", 0.026);
+  } else if (p.kind === "ice") {
+    if (hitMob) hitFieldMob(hitMob, p.damage, p.hero, { stun: p.stun });
+    spawnFieldParts(p.x, p.y, "#a5e7ff", 10, 60);
+    tone(840, 0.08, "triangle", 0.018);
+  } else if (p.kind === "nature") {
+    if (hitMob) hitFieldMob(hitMob, p.damage, p.hero);
+    spawnFieldParts(p.x, p.y, "#8ce8a2", 9, 52);
+  } else if (p.kind === "light") {
+    if (hitMob) hitFieldMob(hitMob, p.damage, p.hero);
+    spawnFieldParts(p.x, p.y, "#fff2b3", 9, 55);
+  }
+}
+function spellPulse(x, y, r, col) {
+  fieldParts.push({ ring: true, x, y, r, col, t: clock, life: 0.26, vx: 0, vy: 0 });
+}
+function updateFieldCombat(dt) {
+  const now = clock;
+  fieldBeams = fieldBeams.filter((b) => now - b.start < b.life);
+  fieldParts = fieldParts.filter((p) => now - p.t < p.life);
+  fieldTexts = fieldTexts.filter((p) => now - p.t < p.life);
+  fieldToasts = fieldToasts.filter((p) => now - p.t < p.life);
+  for (const p of fieldParts) {
+    if (p.ring) continue;
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.94; p.vy *= 0.94;
+  }
+  for (const p of fieldTexts) p.y -= 15 * dt;
+  // Slow regen out of danger, never during a menu or story battle.
+  const anyAggro = fieldMobs.some((m) => m.active && m.aggro);
+  if (state.hp < maxHP() && now - fieldCombat.lastHurt > 4) {
+    fieldCombat.hpAcc += dt * 1.3;
+    if (fieldCombat.hpAcc >= 1) { const heal = Math.floor(fieldCombat.hpAcc); state.hp = Math.min(maxHP(), state.hp + heal); fieldCombat.hpAcc -= heal; }
+  }
+  if (!anyAggro && state.en < 30 && now - fieldCombat.lastSkill > 2.4) {
+    fieldCombat.enAcc += dt * 1.6;
+    if (fieldCombat.enAcc >= 1) { state.en = Math.min(30, state.en + Math.floor(fieldCombat.enAcc)); fieldCombat.enAcc %= 1; }
+  }
+  // Roaming enemies: approach, keep range, fire projectiles and telegraphed skills.
+  for (const m of fieldMobs) {
+    if (!m.active) continue;
+    if (now < m.stunUntil) { m.moving = false; continue; }
+    if (!m.aggro && now - m.hitAt > 1.2) {
+      const d = Math.hypot(state.x - m.x, state.y - m.y);
+      if (d < (m.tier >= 2 ? 108 : 88)) m.aggro = true;
+    }
+    const pdx = state.x - m.x, pdy = state.y - m.y;
+    const dist = Math.hypot(pdx, pdy) || 1;
+    if (m.aggro && dist > 225) m.aggro = false;
+    if (m.aggro && Math.hypot(m.x - m.homeX, m.y - m.homeY) > 220) m.aggro = false;
+    if (m.aggro) {
+      const desired = m.kind === 1 ? 88 : m.kind === 3 ? 74 : m.tier >= 2 ? 62 : 27;
+      let mvx = 0, mvy = 0;
+      if (dist > desired + 5) { mvx = pdx / dist; mvy = pdy / dist; }
+      else if (dist < desired - 10) { mvx = -pdx / dist; mvy = -pdy / dist; }
+      if (mvx || mvy) {
+        const sp = Math.min(52, 17 + m.lvl * 0.65 + m.tier * 3.2) * (m.kind === 1 ? 0.85 : 1);
+        const nx = m.x + mvx * sp * dt, ny = m.y + mvy * sp * dt;
+        if (!terrainSolid(nx, m.y)) m.x = nx;
+        if (!terrainSolid(m.x, ny)) m.y = ny;
+        m.moving = true;
+      } else m.moving = false;
+      const range = m.kind === 1 ? 178 : 150;
+      if (now >= m.nextAttack && dist < range) {
+        mobAttack(m, pdx / dist, pdy / dist, dist);
+        m.nextAttack = now + Math.max(0.82, 1.75 - m.tier * 0.14) + (m.phase % 0.25);
+      }
+    } else {
+      // return to original post after losing aggro
+      const hx = m.homeX - m.x, hy = m.homeY - m.y, hd = Math.hypot(hx, hy);
+      if (hd > 3) {
+        const nx = m.x + (hx / hd) * 28 * dt, ny = m.y + (hy / hd) * 28 * dt;
+        if (!terrainSolid(nx, m.y)) m.x = nx;
+        if (!terrainSolid(m.x, ny)) m.y = ny;
+        m.moving = true;
+      } else { m.x = m.homeX; m.y = m.homeY; m.moving = false; }
+    }
+  }
+  // Telegraphed monster skills (elite / boss).
+  for (const z of fieldZones) {
+    if (!z.done && now - z.start >= z.delay) {
+      z.done = true;
+      if (Math.hypot(state.x - z.x, state.y - z.y + 4) <= z.r + 6) hurtPlayer(z.damage);
+      spawnFieldParts(z.x, z.y, z.color, 26, z.r * 2.7);
+      spellPulse(z.x, z.y, z.r + 6, z.color);
+      tone(105, 0.26, "sawtooth", 0.032);
+    }
+  }
+  fieldZones = fieldZones.filter((z) => now - z.start < z.delay + 0.38);
+  if (mode !== "world" || state.hp <= 0) return;
+  // Hostile shots.
+  for (let i = fieldEnemyShots.length - 1; i >= 0; i--) {
+    const s = fieldEnemyShots[i];
+    s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt;
+    let remove = s.life <= 0 || terrainSolid(s.x, s.y + 8);
+    if (!remove && Math.hypot(s.x - state.x, s.y - (state.y - 8)) < s.r + 8) {
+      hurtPlayer(s.damage);
+      remove = true;
+      if (state.hp <= 0) { fieldEnemyShots.splice(i, 1); return; }
+    }
+    if (remove) {
+      spawnFieldParts(s.x, s.y + 8, s.color, 5, 38);
+      fieldEnemyShots.splice(i, 1);
+    }
+  }
+  // Player elemental projectiles.
+  for (let i = fieldBolts.length - 1; i >= 0; i--) {
+    const p = fieldBolts[i];
+    if (p.homing) {
+      let target = p.targetId ? fieldMobs.find((m) => m.active && m.id === p.targetId) : null;
+      if (!target) target = nearestActiveMob(p.x, p.y, 260);
+      if (target) {
+        const ang = Math.atan2(target.y - 12 - p.y, target.x - p.x);
+        const speed = 205;
+        const cur = Math.atan2(p.vy, p.vx);
+        let diff = ang - cur;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        const next = cur + Math.max(-4.8 * dt, Math.min(4.8 * dt, diff));
+        p.vx = Math.cos(next) * speed; p.vy = Math.sin(next) * speed;
+      }
+    }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    let done = false;
+    for (const m of fieldMobs) {
+      if (!m.active) continue;
+      if (Math.hypot(m.x - p.x, m.y - 12 - p.y) < p.r + (m.tier >= 2 ? 22 : 17)) {
+        p.x = m.x; p.y = m.y - 12; explodeFieldBolt(p, m); done = true; break;
+      }
+    }
+    if (!done && terrainSolid(p.x, p.y)) { explodeFieldBolt(p); done = true; }
+    if (!done && p.life <= 0) { if (p.kind === "fire") explodeFieldBolt(p); done = true; }
+    if (done) fieldBolts.splice(i, 1);
   }
 }
 function showSkillInfo(i) {
   const hero = state.team.includes(i) ? i : null;
-  if (hero == null) return;
+  if (hero == null) {
+    toast(`${names[i]} ainda não está na equipe.`, "#a9b8d6", 1.6);
+    return;
+  }
   const extra =
-    hero === 4
-      ? " Também recupera 30 PV do grupo."
-      : hero === 2
-        ? " Pode anular o contra-ataque do inimigo."
-        : hero === 1
-          ? " Reduz pela metade o dano de golpes pesados."
-          : hero === 3
-            ? " Acrescenta dano de Raio aos ataques."
-            : " É o golpe concentrado do líder da equipe.";
-  modal(
-    `${names[hero]} · ${elements[hero]}`,
-    `${powers[hero]}. Habilidade de ${elements[hero].toLowerCase()} usada em batalha; custa 4 de energia (EN).${extra}`,
-    [["Entendi", close]],
-    hero,
-  );
+    hero === 4 ? " Também cura 24 PV e cria um escudo de 2,6 s."
+      : hero === 2 ? " Três folhas teleguiadas procuram inimigos próximos."
+      : hero === 1 ? " Três fragmentos de gelo que congelam o alvo."
+      : hero === 3 ? " Raio em cadeia que salta entre até três inimigos."
+      : " Bola de fogo com explosão em área.";
+  modal(`${names[hero]} · ${powers[hero]}`,
+    `Habilidade elemental de campo. Custa 4 EN e recarrega em pouco mais de 1 s.${extra}`,
+    [["Entendi", close]], hero);
 }
 function enrichRegion() {
   const replace = (label, fn) => {
@@ -1863,7 +2664,7 @@ function drawHud(c) {
   c.fillRect(9, top + 4, W - 18, 1);
   const x0 = 10,
     y0 = top + 7;
-  const lead = state.team[0] ?? 0;
+  const lead = activeLeader();
   const hpMax = maxHP(),
     hp = Math.max(0, Math.min(hpMax, state.hp)),
     en = Math.max(0, Math.min(30, state.en));
@@ -1934,6 +2735,12 @@ function drawHud(c) {
       if (i === lead) {
         c.fillStyle = "#fff1c2";
         c.fillRect(bx + 3, sy0 + slotH - 2, slotW - 6, 1);
+        c.fillRect(bx + 3, sy0, slotW - 6, 1);
+      }
+      if (clock < (fieldCombat.skillReady[i] ?? 0)) {
+        const wait = Math.min(1, (fieldCombat.skillReady[i] - clock) / 1.05);
+        c.fillStyle = "rgba(4,10,24,0.62)";
+        c.fillRect(bx + 1, sy0 + 1, slotW - 2, Math.round((slotH - 2) * wait));
       }
       hudSkillHits.push({ x: bx, y: sy0, w: slotW, h: slotH, i });
     }
@@ -1956,12 +2763,13 @@ function drawHud(c) {
         "#f1ecd9",
       ),
     );
+    if (midW >= 128) drawText(c, "J RAIO · K HABILIDADE · R TROCAR", midX + 2, y0 + 29, "#8fb5cf");
   } else {
     if (midW >= 112) {
       drawDiamond(c, midX + 2, y0 + 3, "#ffd27a", 2);
       drawText(c, truncateText(sceneTitle(), midW - 9), midX + 9, y0, "#ffd88f");
       drawText(c, "EQUIPE " + state.team.length + "/5", midX + 2, y0 + 11, "#9fc6de");
-      drawText(c, "DIÁRIO [I] · MAPA", midX + 2, y0 + 20, "#9fc6de");
+      drawText(c, midW >= 146 ? "P MAPA · J RAIO · K HABILIDADE" : "P MAPA · J RAIO", midX + 2, y0 + 20, "#9fc6de");
     }
     const oy = top + HUD - 27;
     c.fillStyle = "#173253";
@@ -1985,12 +2793,154 @@ function drawPrompt(c) {
 }
 function drawMobPrompt(c) {
   if (!promptMob || promptObj || ui || mode !== "world") return;
-  const text = "E  Enfrentar " + promptMob.name + " · Nv." + promptMob.lvl;
-  const w = Math.min(VIEW_W - 28, textWidth(text) + 24);
+  const text = `E  Atacar ${promptMob.name} · Nv.${promptMob.lvl}`;
+  const w = Math.min(VIEW_W - 24, textWidth(text) + 24);
   const x = Math.round((VIEW_W - w) / 2),
     y = 214;
   drawWindow(c, x, y, w, 18, { accent: "#f0a37a", bg: "#1b1026" });
   drawText(c, text, x + 12, y + 6, "#ffdcb6");
+}
+function drawFieldGroundFx(c, camX, camY) {
+  if (!fieldZones.length) return;
+  for (const z of fieldZones) {
+    const tx = Math.round(z.x - camX), ty = Math.round(z.y - camY);
+    const p = Math.min(1, Math.max(0, (clock - z.start) / z.delay));
+    const pulse = 0.65 + 0.35 * Math.sin(clock * 19);
+    c.save();
+    SR.setPixelPerfect(c);
+    c.globalAlpha = 0.22 + 0.25 * p;
+    c.fillStyle = z.color;
+    c.fillRect(tx - Math.round(z.r * 0.72), ty - Math.round(z.r * 0.42), Math.round(z.r * 1.44), Math.round(z.r * 0.84));
+    c.globalAlpha = 0.65 + 0.3 * pulse;
+    const dots = 28;
+    for (let i = 0; i < dots; i++) {
+      const a = (i / dots) * Math.PI * 2 + clock * 0.4;
+      const rx = z.r * (0.95 - 0.25 * (1 - p));
+      c.fillStyle = i % 3 === 0 ? "#fff3cf" : z.color;
+      c.fillRect(tx + Math.round(Math.cos(a) * rx) - 1, ty + Math.round(Math.sin(a) * rx * 0.68) - 1, 3, 2);
+    }
+    c.globalAlpha = 1;
+    c.strokeStyle = z.color;
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(tx, ty - 5); c.lineTo(tx, ty + 5); c.moveTo(tx - 5, ty); c.lineTo(tx + 5, ty);
+    c.stroke();
+    c.restore();
+  }
+}
+function drawFieldFx(c, camX, camY) {
+  c.save();
+  SR.setPixelPerfect(c);
+  c.lineCap = "butt";
+  c.lineJoin = "miter";
+  for (const b of fieldBeams) {
+    const age = clock - b.start;
+    if (age < 0 || age > b.life) continue;
+    const progress = age / b.life;
+    const alpha = Math.max(0, 1 - progress * 0.85);
+    const sx = Math.round(b.sx - camX), sy = Math.round(b.sy - camY);
+    const ex = Math.round(b.ex - camX), ey = Math.round(b.ey - camY);
+    const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const pts = [];
+    for (let i = 0; i <= 12; i++) {
+      const t = i / 12;
+      const amp = i === 0 || i === 12 ? 0 : (4.2 * (1 - t * 0.6) + 1.3) * Math.sin(i * 2.9 + b.seed + b.start * 27);
+      pts.push([sx + dx * t + nx * amp, sy + dy * t + ny * amp]);
+    }
+    const stroke = (color, width, off) => {
+      c.globalAlpha = alpha;
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.beginPath();
+      pts.forEach(([px, py], i) => {
+        if (i === 0) c.moveTo(Math.round(px) + off, Math.round(py) + off);
+        else c.lineTo(Math.round(px) + off, Math.round(py) + off);
+      });
+      c.stroke();
+    };
+    stroke("#0b1027", 6, 1);
+    stroke(b.col, 4, 0);
+    stroke("#fff5cf", 1.6, 0);
+    c.globalAlpha = alpha;
+    drawDiamond(c, ex, ey, "#fff4c9", 4);
+    drawDiamond(c, ex, ey, b.col, 2);
+    c.globalAlpha = 1;
+  }
+  for (const p of fieldBolts) {
+    const x = Math.round(p.x - camX), y = Math.round(p.y - camY);
+    const col = p.kind === "fire" ? "#ff9658" : p.kind === "ice" ? "#a0e6ff" : p.kind === "nature" ? "#8be8a2" : "#fff0b3";
+    const core = p.kind === "ice" || p.kind === "light" ? "#ffffff" : "#fff2be";
+    for (let i = 3; i >= 1; i--) {
+      const tx = Math.round(x - p.vx * 0.018 * i), ty = Math.round(y - p.vy * 0.018 * i);
+      c.globalAlpha = 0.16 * (4 - i);
+      c.fillStyle = col;
+      c.fillRect(tx - 2, ty - 2, 4, 4);
+    }
+    c.globalAlpha = 1;
+    drawDiamond(c, x, y, col, p.kind === "fire" ? 5 : 4);
+    drawDiamond(c, x, y, core, 2);
+    if (p.kind === "fire") {
+      c.fillStyle = "#ffe8a1"; c.fillRect(x - 1, y - 1, 2, 2);
+      c.fillStyle = "#ffd07a"; c.fillRect(x - 6, y - 5, 2, 2); c.fillRect(x + 5, y + 3, 2, 2);
+    }
+  }
+  for (const s of fieldEnemyShots) {
+    const x = Math.round(s.x - camX), y = Math.round(s.y - camY);
+    c.globalAlpha = 0.25;
+    c.fillStyle = s.color;
+    c.fillRect(Math.round(x - s.vx * 0.03) - 1, Math.round(y - s.vy * 0.03) - 1, 3, 3);
+    c.globalAlpha = 1;
+    drawDiamond(c, x, y, "#10142c", Math.ceil(s.r) + 2);
+    drawDiamond(c, x, y, s.color, Math.ceil(s.r));
+    drawDiamond(c, x, y, "#fff4d8", 1);
+  }
+  for (const p of fieldParts) {
+    const age = clock - p.t;
+    const a = Math.max(0, 1 - age / p.life);
+    const x = Math.round(p.x - camX), y = Math.round(p.y - camY);
+    c.globalAlpha = a;
+    if (p.ring) {
+      const r = p.r * (0.35 + 0.65 * (age / p.life));
+      c.fillStyle = p.col;
+      for (let i = 0; i < 22; i++) {
+        const ang = (i / 22) * Math.PI * 2;
+        c.fillRect(Math.round(x + Math.cos(ang) * r) - 1, Math.round(y + Math.sin(ang) * r * 0.68) - 1, 3, 2);
+      }
+    } else {
+      c.fillStyle = p.col;
+      c.fillRect(x - (p.size >> 1), y - (p.size >> 1), p.size, p.size);
+    }
+  }
+  const t = clock;
+  for (const p of fieldTexts) {
+    const a = Math.max(0, 1 - (t - p.t) / p.life);
+    c.globalAlpha = a;
+    drawText(c, p.text, Math.round(p.x - camX), Math.round(p.y - camY), p.col, { align: "center", shadowColor: "#0a0f22" });
+  }
+  c.globalAlpha = 1;
+  c.restore();
+}
+function drawFieldToasts(c) {
+  const t = clock;
+  const list = fieldToasts.filter((n) => t - n.t < n.life).slice(-3);
+  list.forEach((n, i) => {
+    const text = truncateText(n.text, VIEW_W - 64);
+    const w = Math.min(VIEW_W - 16, textWidth(text) + 20);
+    const x = 8, y = 6 + i * 15;
+    c.save();
+    c.globalAlpha = Math.min(1, 0.55 + (n.life - (t - n.t)) * 1.4);
+    c.fillStyle = "rgba(6,13,29,0.92)";
+    c.fillRect(x, y, w, 13);
+    c.fillStyle = n.col;
+    c.fillRect(x, y, 2, 13);
+    c.fillStyle = "#6f674e";
+    c.fillRect(x + 2, y, w - 2, 1);
+    c.fillRect(x, y + 12, w, 1);
+    c.globalAlpha = 1;
+    drawText(c, text, x + 8, y + 3, n.col, { shadow: false });
+    c.restore();
+  });
 }
 let worldCamera;
 function sampleWorldCamera(mapId, x, y, live) {
@@ -2028,6 +2978,7 @@ function drawWorld(c) {
       ? 0
       : Math.round(clamp(state.y - cameraBias, 0, Math.max(0, mapH - 240)));
   const { x: camX, y: camY } = sampleWorldCamera(`${mapId}:${W}`, targetX, targetY, c === g);
+  sceneCamera = { x: camX, y: camY };
   c.fillStyle = "#060a19";
   c.fillRect(0, 0, W, VIEW_H);
   c.save();
@@ -2077,6 +3028,7 @@ function drawWorld(c) {
       drawHeroSprite(c, id, 1, 0, 0, 252 + (id - 1) * 16 - camX, 166 + (id % 2) * 8 - camY);
   }
   drawMotes(c, camX, camY);
+  drawFieldGroundFx(c, camX, camY);
   // Y-sorted render list: map decoration objects + interactive entries + field mobs + player.
   const mapObjects = SR.getMapObjects(mapId).map((o) => ({
     y: (o.y || 0) + (o.sortOffset || 0),
@@ -2084,17 +3036,18 @@ function drawWorld(c) {
   }));
   const mobObjects = state.room
     ? []
-    : fieldMobs.filter((m) => m.active).map((m) => ({ y: m.y, mob: m }));
+    : fieldMobs.filter((m) => m.active && Math.abs(m.x - camX - W / 2) < W / 2 + 70).map((m) => ({ y: m.y, mob: m }));
   const list = entry
     .map((o) => ({ y: o.y, o }))
     .concat(mapObjects, mobObjects, [{ y: state.y, hero: true }])
     .sort((a, b) => a.y - b.y);
   for (const item of list) {
     if (item.hero) {
+      const lead = state.team.includes(state.leader) ? state.leader : state.team[0];
       const form = state.step >= 2 ? 1 : 0;
       const frame = SR.actorFrameIndex(heroMoving ? "walk" : "idle", clock);
       drawContactShadow(c, state.x - camX, state.y - camY, 19, 5);
-      drawHeroSprite(c, 0, form, heroDir, frame, state.x - camX, state.y - camY);
+      drawHeroSprite(c, lead, form, heroDir, frame, state.x - camX, state.y - camY);
     } else if (item.mapObject) {
       SR.drawMapObject(c, item.mapObject, camX, camY, { time: clock });
     } else if (item.mob) {
@@ -2104,8 +3057,10 @@ function drawWorld(c) {
   // Pass-behind sprites and foreground layers are drawn after every Y-sorted entity.
   SR.flushOverhead(c);
   drawSceneForeground(c, mapId, camX, camY, clock);
+  drawFieldFx(c, camX, camY);
   c.restore();
   if (!ui) {
+    drawFieldToasts(c);
     drawHud(c);
     drawPrompt(c);
     drawMobPrompt(c);
@@ -2751,7 +3706,16 @@ function interact() {
   if (mode !== "world" || !$("#modal").hidden) return;
   const target = near();
   if (target) return target.use();
-  if (promptMob) fightMob(promptMob);
+  const mob = promptMob ?? nearMob();
+  if (mob) return castFieldRay(mob);
+}
+function fieldTouchAct() {
+  if (mode !== "world") return interact();
+  const target = near();
+  if (target) return target.use();
+  const mob = promptMob ?? nearMob();
+  if (mob) return castFieldRay(mob);
+  return castFieldRay();
 }
 function actionPress() {
   if (ui && ui.type === "modal") return confirmUI();
@@ -2781,8 +3745,10 @@ function inRect(p, r) {
 function handleCanvasPress(p) {
   if (!loaded) return;
   if (ui && ui.type === "modal") {
-    const q = { x: p.x - UI_OX, y: p.y - modalStageY() };
+    const inventory = ui.custom?.type === "inventory";
+    const q = inventory ? { x: p.x, y: p.y } : { x: p.x - UI_OX, y: p.y - modalStageY() };
     const custom = ui.custom;
+    if (inventory) return inventoryClick(q);
     if (custom?.type === "worldMap") {
       const marker = custom.markers.find((m) => inRect(q, m));
       if (marker) return openWorldMap(marker.key);
@@ -2814,7 +3780,12 @@ function handleCanvasPress(p) {
   }
   if (mode === "world" && !ui) {
     const hit = hudSkillHits.find((h) => inRect(p, h));
-    if (hit) showSkillInfo(hit.i);
+    if (hit) {
+      if (state.team.includes(hit.i)) castFieldSkill(hit.i);
+      else showSkillInfo(hit.i);
+      return;
+    }
+    if (p.y < 240) castFieldRay(null, { x: p.x + sceneCamera.x, y: p.y + sceneCamera.y });
   }
 }
 canvas.addEventListener("pointerdown", (e) => {
@@ -2843,6 +3814,11 @@ addEventListener("keydown", (e) => {
     return;
   }
   if (ui && ui.type === "modal") {
+    if (ui.custom?.type === "inventory") {
+      e.preventDefault();
+      if (!e.repeat) inventoryKey(k, e);
+      return;
+    }
     if (e.repeat) return;
     if (["arrowup", "w", "arrowleft", "a"].includes(k)) stepChoice(-1);
     else if (["arrowdown", "s", "arrowright", "d"].includes(k)) stepChoice(1);
@@ -2856,10 +3832,16 @@ addEventListener("keydown", (e) => {
     else if (["enter", " ", "e"].includes(k)) activateTitle(titleSel);
     return;
   }
-  if (keyMap[k]) keys.add(keyMap[k]);
-  if (!e.repeat) {
+  if (!e.repeat && mode === "world") {
+    if (keyMap[k]) keys.add(keyMap[k]);
     if ([" ", "enter", "e"].includes(k)) interact();
-    if (k === "i" && mode === "world") bag();
+    else if (k === "j" || k === "x") castFieldRay();
+    else if (k === "k") castFieldSkill();
+    else if (k === "r") cycleLeader();
+    else if (/^[1-5]$/.test(k)) castFieldSkill(Number(k) - 1);
+    else if (k === "i") bag();
+  } else if (mode === "title") {
+    if (keyMap[k]) keys.add(keyMap[k]);
   }
 });
 addEventListener("keyup", (e) => keys.delete(keyMap[e.key.toLowerCase()]));
@@ -2888,13 +3870,18 @@ document.querySelectorAll("[data-k]").forEach((b) => {
   b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => keys.delete(b.dataset.k);
 });
 function touchAct() {
+  if (ui?.custom?.type === "inventory") return inventoryKey("escape");
   if (ui && ui.type === "modal") return confirmUI();
   if (mode === "title") return activateTitle(titleSel);
-  interact();
+  fieldTouchAct();
 }
 $("#act").onclick = touchAct;
-$("#bagTouch").onclick = () => {
-  if (!ui && mode === "world") bag();
+if ($("#skillTouch")) $("#skillTouch").onclick = () => {
+  if (!ui && mode === "world") castFieldSkill();
+};
+if ($("#bagTouch")) $("#bagTouch").onclick = () => {
+  if (ui?.custom?.type === "inventory") close();
+  else if (!ui && mode === "world") bag();
 };
 function modalStageY() {
   // Linear dialogue sits on the bottom edge; menus/puzzles stay centred.
@@ -2904,6 +3891,7 @@ function modalStageY() {
 }
 function drawModalStage(c) {
   if (!ui) return;
+  if (ui.custom?.type === "inventory") return drawInventoryUI(c);
   const linear = mode !== "battle" && ui.choices.length === 1 && ui.text.length <= 225;
   if (!linear) {
     c.fillStyle = "rgba(5,8,20,0.5)";
@@ -2946,13 +3934,17 @@ function frame(ms) {
     } else heroMoving = false;
     // defeated field monsters respawn after their cooldown
     for (const m of fieldMobs) {
-      const ready = m.rank ? (expeditionData().ready[m.id] ?? 0) <= Date.now() :
-        m.respawnAt && clock >= m.respawnAt;
-      if (!m.active && ready) {
+      if (!m.active && (expeditionData().ready[m.id] ?? 0) <= Date.now()) {
         m.active = true;
+        m.hp = m.maxHp;
+        m.x = m.homeX; m.y = m.homeY;
+        m.aggro = false;
+        m.nextAttack = clock + 1.6;
+        m.stunUntil = -1;
         m.respawnAt = 0;
       }
     }
+    if (!ui && !(effect && effect.kind === "fade")) updateFieldCombat(dt);
     promptObj = near();
     promptMob = promptObj ? null : nearMob();
     drawWorld(g);

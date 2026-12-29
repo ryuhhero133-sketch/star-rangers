@@ -3521,18 +3521,6 @@
       "sprite": "pkg.nature.ruin.slab"
     },
     {
-      "id": "v3-temple-approach-a",
-      "x": 490,
-      "y": 129,
-      "sprite": "pkg.nature.ruin.column2"
-    },
-    {
-      "id": "v3-temple-approach-b",
-      "x": 515,
-      "y": 124,
-      "sprite": "pkg.nature.ruin.rune"
-    },
-    {
       "id": "south-tree-0",
       "x": 32,
       "y": 391,
@@ -3897,6 +3885,18 @@
       "x": 50,
       "y": 600,
       "sprite": "pkg.nature.crystal.violetGlow"
+    },
+    {
+      "id": "v3-temple-approach-a",
+      "x": 490,
+      "y": 129,
+      "sprite": "pkg.nature.ruin.column2"
+    },
+    {
+      "id": "v3-temple-approach-b",
+      "x": 515,
+      "y": 124,
+      "sprite": "pkg.nature.ruin.rune"
     }
   ],
   "collision": [
