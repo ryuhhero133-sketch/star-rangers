@@ -1,0 +1,86 @@
+{
+  "id": "int_atelier",
+  "name": "Ateliê de Orbe",
+  "size": {
+    "w": 320,
+    "h": 240
+  },
+  "bounds": {
+    "minX": 18,
+    "minY": 50,
+    "maxX": 302,
+    "maxY": 205
+  },
+  "layers": [
+    {
+      "id": "floor",
+      "type": "tilelayer",
+      "role": "under",
+      "tileset": "pkgCity16",
+      "tiles": [
+        "gggggggggggggggggggg",
+        "bbcbbcbbbbcbbbcbbcbb",
+        "eeeeeeeeeeeeeeeeeeee",
+        "44444444444444444444",
+        "04000011533501001040",
+        "04000000233200000041",
+        "04000000233200100040",
+        "04000100233210100140",
+        "04000110233201000040",
+        "04100000233200000041",
+        "04100001233200001040",
+        "04000111533510010140",
+        "44444444444444444444",
+        "eeeeeeee4ff4eeeeeeee",
+        "gggggggggggggggggggg"
+      ],
+      "z": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "furniture-0",
+      "x": 78,
+      "y": 94,
+      "sprite": "pkg.room.tanks"
+    },
+    {
+      "id": "furniture-1",
+      "x": 246,
+      "y": 96,
+      "sprite": "pkg.room.potions"
+    },
+    {
+      "id": "furniture-2",
+      "x": 136,
+      "y": 126,
+      "sprite": "pkg.room.counter"
+    },
+    {
+      "id": "furniture-3",
+      "x": 184,
+      "y": 126,
+      "sprite": "pkg.room.counterB"
+    }
+  ],
+  "collision": [
+    [
+      52,
+      64,
+      52,
+      30
+    ],
+    [
+      220,
+      64,
+      48,
+      32
+    ],
+    [
+      108,
+      106,
+      104,
+      20
+    ]
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "int_inn",
+  "name": "Pousada da Estrela",
+  "size": {
+    "w": 320,
+    "h": 240
+  },
+  "bounds": {
+    "minX": 18,
+    "minY": 50,
+    "maxX": 302,
+    "maxY": 205
+  },
+  "layers": [
+    {
+      "id": "floor",
+      "type": "tilelayer",
+      "role": "under",
+      "tileset": "pkgCity16",
+      "tiles": [
+        "gggggggggggggggggggg",
+        "bbcbbbcbbbbcbbbcbcbb",
+        "eeeeeeeeeeeeeeeeeeee",
+        "44444444444444444444",
+        "04000011533501005540",
+        "04000000233200005541",
+        "04000000233200105540",
+        "04000100233210100140",
+        "04000110233201000040",
+        "04100000233200000041",
+        "04100001233200001040",
+        "04000111533510010140",
+        "44444444444444444444",
+        "eeeeeeee4ff4eeeeeeee",
+        "gggggggggggggggggggg"
+      ],
+      "z": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "furniture-0",
+      "x": 64,
+      "y": 100,
+      "sprite": "pkg.room.tanks"
+    },
+    {
+      "id": "furniture-1",
+      "x": 160,
+      "y": 102,
+      "sprite": "pkg.room.furnace"
+    },
+    {
+      "id": "furniture-2",
+      "x": 252,
+      "y": 88,
+      "sprite": "pkg.room.potions"
+    },
+    {
+      "id": "furniture-3",
+      "x": 250,
+      "y": 150,
+      "sprite": "pkg.nature.bridge.wood"
+    },
+    {
+      "id": "furniture-4",
+      "x": 44,
+      "y": 196,
+      "sprite": "pkg.nature.plant.green"
+    },
+    {
+      "id": "furniture-5",
+      "x": 278,
+      "y": 196,
+      "sprite": "pkg.nature.flower.pink"
+    }
+  ],
+  "collision": [
+    [
+      38,
+      72,
+      52,
+      28
+    ],
+    [
+      134,
+      76,
+      52,
+      30
+    ],
+    [
+      226,
+      60,
+      52,
+      31
+    ],
+    [
+      218,
+      122,
+      64,
+      30
+    ]
+  ]
+}

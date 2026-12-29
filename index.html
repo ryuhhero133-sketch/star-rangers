@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#070b18" />
+    <title>Star Rangers — O Despertar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="title">
+    <canvas
+      id="world"
+      width="320"
+      height="240"
+      aria-label="Star Rangers: O Despertar — jogo de RPG em pixel art"
+    ></canvas>
+    <div id="touch" hidden>
+      <div class="pad" aria-label="Direcional">
+        <button data-k="up" aria-label="Cima">▲</button>
+        <button data-k="left" aria-label="Esquerda">◀</button>
+        <button data-k="down" aria-label="Baixo">▼</button>
+        <button data-k="right" aria-label="Direita">▶</button>
+      </div>
+      <div class="acts">
+        <button id="bagTouch" aria-label="Abrir mochila">B</button>
+        <button id="act" aria-label="Confirmar ou interagir">A</button>
+      </div>
+    </div>
+    <!-- Accessible mirror of the console interface. Visually hidden on purpose: the game is drawn on the 320x240 canvas. -->
+    <div id="assist">
+      <header>
+        <button id="sound" aria-label="Alternar som"><span>SOM: OFF</span></button>
+      </header>
+      <main id="cover">
+        <h1>Star Rangers — O Despertar</h1>
+        <nav>
+          <button id="play">Jogar</button>
+          <button id="resume" disabled>Continuar</button>
+          <button id="guide">Como jogar</button>
+        </nav>
+      </main>
+      <section id="hud" hidden>
+        <label id="region"></label>
+        <p id="quest"></p>
+        <button id="bag">Mochila</button>
+      </section>
+      <div id="modal" hidden><article id="panel" role="dialog" aria-live="polite"></article></div>
+    </div>
+    <!-- Asset pack data (generated from manifest.json + maps/*.json), modular renderer, helpers, campaign. -->
+    <script src="assets/data.js"></script>
+    <script src="engine.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

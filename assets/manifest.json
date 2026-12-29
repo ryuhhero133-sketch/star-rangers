@@ -1,0 +1,5815 @@
+{
+  "format": 2,
+  "id": "star-rangers",
+  "title": "Star Rangers: O Despertar",
+  "pixelArt": true,
+  "screen": {
+    "width": 320,
+    "height": 240
+  },
+  "sheets": {
+    "pkg-city-tiles": {
+      "src": "assets/pkg/tiles-city.png"
+    },
+    "pkg-lab-tiles": {
+      "src": "assets/pkg/tiles-lab.png"
+    },
+    "pkg-nature-tiles": {
+      "src": "assets/pkg/tiles-nature.png"
+    },
+    "pkg-temple-tiles": {
+      "src": "assets/pkg/tiles-temple.png"
+    },
+    "pkg-water-tiles": {
+      "src": "assets/pkg/tiles-water.png"
+    },
+    "heroes": {
+      "src": "assets/pkg/heroes.png",
+      "frame": {
+        "w": 24,
+        "h": 32
+      },
+      "columns": 12,
+      "origin": {
+        "x": 12,
+        "y": 31
+      }
+    },
+    "portraits": {
+      "src": "assets/pkg/portraits.png",
+      "frame": {
+        "w": 48,
+        "h": 48
+      },
+      "columns": 4,
+      "origin": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "pkg-ui-panel": {
+      "src": "assets/pkg/ui-panel.png"
+    },
+    "pkg-city": {
+      "src": "assets/pkg/city.png"
+    },
+    "pkg-lab": {
+      "src": "assets/pkg/lab.png"
+    },
+    "pkg-nature": {
+      "src": "assets/pkg/nature.png"
+    },
+    "pkg-hero-poses": {
+      "src": "assets/pkg/hero-poses.png"
+    },
+    "pkg-monsters": {
+      "src": "assets/pkg/monsters.png"
+    },
+    "pkg-bosses": {
+      "src": "assets/pkg/bosses.png"
+    },
+    "pkg-fx": {
+      "src": "assets/pkg/fx.png"
+    },
+    "pkg-ui": {
+      "src": "assets/pkg/ui.png"
+    },
+    "battle": {
+      "src": "assets/pkg/world-v3-arenas.png",
+      "frame": {
+        "w": 320,
+        "h": 240
+      },
+      "columns": 8,
+      "origin": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "pkg-city-promenade": {
+      "src": "assets/pkg/city-promenade.png"
+    },
+    "pkg-city-lights": {
+      "src": "assets/pkg/city-lights.png"
+    },
+    "title": {
+      "src": "assets/pkg/title.png"
+    },
+    "pkg-forest-v2-tiles": {
+      "src": "assets/pkg/tiles-forest-v2.png"
+    },
+    "world-v3-tiles": {
+      "src": "assets/pkg/world-v3-tiles.png"
+    },
+    "world-v3-map": {
+      "src": "assets/pkg/world-v3-map.png"
+    }
+  },
+  "tilesets": {
+    "pkgCity16": {
+      "sheet": "pkg-city-tiles",
+      "tile": {
+        "w": 16,
+        "h": 16
+      },
+      "columns": 8,
+      "firstId": 0,
+      "margin": 0,
+      "spacing": 0
+    },
+    "pkgLab16": {
+      "sheet": "pkg-lab-tiles",
+      "tile": {
+        "w": 16,
+        "h": 16
+      },
+      "columns": 8,
+      "firstId": 0,
+      "margin": 0,
+      "spacing": 0
+    },
+    "pkgNature16": {
+      "sheet": "pkg-nature-tiles",
+      "tile": {
+        "w": 16,
+        "h": 16
+      },
+      "columns": 8,
+      "firstId": 0,
+      "margin": 0,
+      "spacing": 0
+    },
+    "pkgTemple16": {
+      "sheet": "pkg-temple-tiles",
+      "tile": {
+        "w": 16,
+        "h": 16
+      },
+      "columns": 8,
+      "firstId": 0,
+      "margin": 0,
+      "spacing": 0
+    },
+    "pkgWater16": {
+      "sheet": "pkg-water-tiles",
+      "tile": {
+        "w": 16,
+        "h": 16
+      },
+      "columns": 4,
+      "firstId": 0,
+      "margin": 0,
+      "spacing": 0,
+      "animationFps": 4.2,
+      "animations": {
+        "0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "1": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "2": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "3": [
+          3,
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "pkgPromenade16": {
+      "sheet": "pkg-city-promenade",
+      "tile": {
+        "w": 16,
+        "h": 16
+      },
+      "columns": 8,
+      "animations": {
+        "73": {
+          "frames": [
+            73,
+            74,
+            75,
+            76
+          ],
+          "fps": 4
+        }
+      }
+    },
+    "pkgForestV2": {
+      "sheet": "pkg-forest-v2-tiles",
+      "tile": {
+        "w": 16,
+        "h": 16
+      },
+      "columns": 10,
+      "animations": {
+        "22": {
+          "frames": [
+            22,
+            74,
+            22,
+            75
+          ],
+          "fps": 4
+        },
+        "24": {
+          "frames": [
+            24,
+            76,
+            24,
+            77
+          ],
+          "fps": 4
+        },
+        "25": {
+          "frames": [
+            25,
+            78,
+            25,
+            79
+          ],
+          "fps": 4
+        },
+        "59": {
+          "frames": [
+            59,
+            80,
+            59,
+            81
+          ],
+          "fps": 4
+        },
+        "60": {
+          "frames": [
+            60,
+            82,
+            60,
+            83
+          ],
+          "fps": 4
+        },
+        "61": {
+          "frames": [
+            61,
+            84,
+            61,
+            85
+          ],
+          "fps": 4
+        },
+        "62": {
+          "frames": [
+            62,
+            86,
+            62,
+            87
+          ],
+          "fps": 4
+        },
+        "64": {
+          "frames": [
+            64,
+            88,
+            64,
+            89
+          ],
+          "fps": 4
+        },
+        "66": {
+          "frames": [
+            66,
+            90,
+            66,
+            91
+          ],
+          "fps": 4
+        },
+        "67": {
+          "frames": [
+            67,
+            92,
+            67,
+            93
+          ],
+          "fps": 4
+        },
+        "70": {
+          "frames": [
+            70,
+            94,
+            70,
+            95
+          ],
+          "fps": 4
+        }
+      }
+    },
+    "worldV3": {
+      "sheet": "world-v3-tiles",
+      "columns": 16,
+      "tile": {
+        "w": 16,
+        "h": 16
+      }
+    }
+  },
+  "actors": {
+    "sheet": "heroes",
+    "characters": [
+      "ari",
+      "nilo",
+      "iris",
+      "teo",
+      "luma"
+    ],
+    "forms": [
+      {
+        "name": "base",
+        "rowOffset": 0
+      },
+      {
+        "name": "ranger",
+        "rowOffset": 1
+      }
+    ],
+    "rowsPerCharacter": 2,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "framesPerDirection": 3,
+    "origin": {
+      "x": 12,
+      "y": 31
+    },
+    "frame": {
+      "w": 24,
+      "h": 32
+    },
+    "columns": 12,
+    "animations": {
+      "idle": {
+        "frames": [
+          0
+        ],
+        "fps": 1,
+        "loop": true
+      },
+      "walk": {
+        "frames": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "fps": 8,
+        "loop": true
+      },
+      "attack": {
+        "frames": [
+          1,
+          2,
+          1
+        ],
+        "fps": 10,
+        "loop": true
+      }
+    }
+  },
+  "sprites": {
+    "pkg.city.observatory": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          1,
+          1,
+          86,
+          100
+        ]
+      ],
+      "origin": {
+        "x": 43,
+        "y": 99
+      }
+    },
+    "pkg.city.atelier": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          88,
+          1,
+          110,
+          90
+        ]
+      ],
+      "origin": {
+        "x": 55,
+        "y": 89
+      }
+    },
+    "pkg.city.clockhouse": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          199,
+          1,
+          78,
+          94
+        ]
+      ],
+      "origin": {
+        "x": 39,
+        "y": 93
+      }
+    },
+    "pkg.city.spire": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          278,
+          1,
+          36,
+          64
+        ]
+      ],
+      "origin": {
+        "x": 18,
+        "y": 63
+      }
+    },
+    "pkg.city.greenhouse": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          315,
+          1,
+          94,
+          84
+        ]
+      ],
+      "origin": {
+        "x": 47,
+        "y": 83
+      }
+    },
+    "pkg.city.workshop": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          410,
+          1,
+          96,
+          82
+        ]
+      ],
+      "origin": {
+        "x": 48,
+        "y": 81
+      }
+    },
+    "pkg.city.inn": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          1,
+          102,
+          84,
+          84
+        ]
+      ],
+      "origin": {
+        "x": 42,
+        "y": 83
+      }
+    },
+    "pkg.city.beacon": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          86,
+          102,
+          22,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 43
+      }
+    },
+    "pkg.city.clockpost": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          109,
+          102,
+          26,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 33
+      }
+    },
+    "pkg.city.stall": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          136,
+          102,
+          62,
+          36
+        ]
+      ],
+      "origin": {
+        "x": 31,
+        "y": 35
+      }
+    },
+    "pkg.city.arch": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          199,
+          102,
+          42,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 21,
+        "y": 43
+      }
+    },
+    "pkg.city.shrine": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          242,
+          102,
+          28,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 33
+      }
+    },
+    "pkg.city.tree.green": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          271,
+          102,
+          54,
+          52
+        ]
+      ],
+      "origin": {
+        "x": 27,
+        "y": 51
+      }
+    },
+    "pkg.city.tree.pink": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          326,
+          102,
+          50,
+          52
+        ]
+      ],
+      "origin": {
+        "x": 25,
+        "y": 51
+      }
+    },
+    "pkg.city.tree.gold": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          377,
+          102,
+          52,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 26,
+        "y": 47
+      }
+    },
+    "pkg.city.tree.palm": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          430,
+          102,
+          48,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 45
+      }
+    },
+    "pkg.city.lamp": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          479,
+          102,
+          12,
+          30
+        ]
+      ],
+      "origin": {
+        "x": 6,
+        "y": 29
+      }
+    },
+    "pkg.city.lampDouble": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          1,
+          187,
+          24,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 33
+      }
+    },
+    "pkg.city.planter.pink": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          26,
+          187,
+          46,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 23,
+        "y": 25
+      }
+    },
+    "pkg.city.planter.white": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          73,
+          187,
+          46,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 23,
+        "y": 25
+      }
+    },
+    "pkg.city.planter.green": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          120,
+          187,
+          44,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 22,
+        "y": 25
+      }
+    },
+    "pkg.city.pot.flower": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          165,
+          187,
+          22,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 25
+      }
+    },
+    "pkg.city.pot.white": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          188,
+          187,
+          22,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 25
+      }
+    },
+    "pkg.city.bed.flowers": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          211,
+          187,
+          34,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 17,
+        "y": 17
+      }
+    },
+    "pkg.city.crate": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          246,
+          187,
+          24,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 23
+      }
+    },
+    "pkg.city.crates": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          271,
+          187,
+          32,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 16,
+        "y": 25
+      }
+    },
+    "pkg.city.platform": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          304,
+          187,
+          50,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 25,
+        "y": 17
+      }
+    },
+    "pkg.city.banner": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          355,
+          187,
+          12,
+          30
+        ]
+      ],
+      "origin": {
+        "x": 6,
+        "y": 29
+      }
+    },
+    "pkg.city.column": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          368,
+          187,
+          24,
+          52
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 51
+      }
+    },
+    "pkg.city.archSmall": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          393,
+          187,
+          36,
+          38
+        ]
+      ],
+      "origin": {
+        "x": 18,
+        "y": 37
+      }
+    },
+    "pkg.city.stairs": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          430,
+          187,
+          70,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 35,
+        "y": 21
+      }
+    },
+    "pkg.city.stairsWide": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          1,
+          240,
+          40,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 20,
+        "y": 21
+      }
+    },
+    "pkg.room.counter": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          1,
+          1,
+          52,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 26,
+        "y": 23
+      }
+    },
+    "pkg.room.counterB": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          42,
+          240,
+          52,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 26,
+        "y": 25
+      }
+    },
+    "pkg.room.bench": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          54,
+          1,
+          54,
+          28
+        ]
+      ],
+      "origin": {
+        "x": 27,
+        "y": 27
+      }
+    },
+    "pkg.room.tanks": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          109,
+          1,
+          52,
+          38
+        ]
+      ],
+      "origin": {
+        "x": 26,
+        "y": 37
+      }
+    },
+    "pkg.room.potions": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          162,
+          1,
+          48,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 33
+      }
+    },
+    "pkg.room.terminal": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          211,
+          1,
+          26,
+          32
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 31
+      }
+    },
+    "pkg.room.lens": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          238,
+          1,
+          26,
+          30
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 29
+      }
+    },
+    "pkg.room.furnace": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          265,
+          1,
+          56,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 28,
+        "y": 39
+      }
+    },
+    "pkg.room.server": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          322,
+          1,
+          32,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 16,
+        "y": 39
+      }
+    },
+    "pkg.room.telescope": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          95,
+          240,
+          64,
+          68
+        ]
+      ],
+      "origin": {
+        "x": 32,
+        "y": 67
+      }
+    },
+    "pkg.room.rest": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          160,
+          240,
+          60,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 30,
+        "y": 25
+      }
+    },
+    "pkg.city.fountain": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          221,
+          240,
+          82,
+          56
+        ],
+        [
+          304,
+          240,
+          82,
+          56
+        ],
+        [
+          387,
+          240,
+          82,
+          56
+        ],
+        [
+          1,
+          309,
+          82,
+          56
+        ]
+      ],
+      "origin": {
+        "x": 41,
+        "y": 55
+      },
+      "fps": 6,
+      "loop": true
+    },
+    "pkg.city.crateGlow": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          84,
+          309,
+          28,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "pkg.city.planterGlow": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          113,
+          309,
+          28,
+          34
+        ],
+        [
+          142,
+          309,
+          28,
+          34
+        ],
+        [
+          171,
+          309,
+          28,
+          34
+        ],
+        [
+          200,
+          309,
+          28,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 33
+      },
+      "fps": 4.5,
+      "loop": true
+    },
+    "pkg.lab.consoleWide": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          355,
+          1,
+          66,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 33,
+        "y": 39
+      }
+    },
+    "pkg.lab.consoleRight": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          422,
+          1,
+          62,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 31,
+        "y": 39
+      }
+    },
+    "pkg.lab.consoleSmall": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          1,
+          42,
+          32,
+          32
+        ]
+      ],
+      "origin": {
+        "x": 16,
+        "y": 31
+      }
+    },
+    "pkg.lab.consoleDual": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          34,
+          42,
+          54,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 27,
+        "y": 33
+      }
+    },
+    "pkg.lab.doorClosed": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          89,
+          42,
+          38,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 19,
+        "y": 39
+      }
+    },
+    "pkg.lab.doorOpen": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          128,
+          42,
+          38,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 19,
+        "y": 39
+      }
+    },
+    "pkg.lab.capsuleRed": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          167,
+          42,
+          20,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 45
+      }
+    },
+    "pkg.lab.capsuleBlue": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          188,
+          42,
+          20,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 45
+      }
+    },
+    "pkg.lab.capsuleGreen": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          209,
+          42,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      }
+    },
+    "pkg.lab.capsuleAmber": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          230,
+          42,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      }
+    },
+    "pkg.lab.capsulePink": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          251,
+          42,
+          20,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 45
+      }
+    },
+    "pkg.lab.capsuleCyan": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          272,
+          42,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      }
+    },
+    "pkg.lab.capsuleCrystal": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          293,
+          42,
+          22,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 47
+      }
+    },
+    "pkg.lab.capsuleSpecimen": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          316,
+          42,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      }
+    },
+    "pkg.lab.beacon": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          337,
+          42,
+          14,
+          16
+        ]
+      ],
+      "origin": {
+        "x": 7,
+        "y": 15
+      }
+    },
+    "pkg.lab.pipes": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          352,
+          42,
+          28,
+          30
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 29
+      }
+    },
+    "pkg.lab.twinTanks": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          381,
+          42,
+          60,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 30,
+        "y": 45
+      }
+    },
+    "pkg.lab.reactorRed": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          1,
+          91,
+          72,
+          50
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 49
+      }
+    },
+    "pkg.lab.furnace": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          74,
+          91,
+          64,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 32,
+        "y": 45
+      }
+    },
+    "pkg.lab.tanksCyan": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          139,
+          91,
+          60,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 30,
+        "y": 43
+      }
+    },
+    "pkg.lab.portal": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          200,
+          91,
+          84,
+          62
+        ]
+      ],
+      "origin": {
+        "x": 42,
+        "y": 61
+      }
+    },
+    "pkg.lab.pedestal": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          285,
+          91,
+          24,
+          36
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 35
+      }
+    },
+    "pkg.lab.terminal": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          310,
+          91,
+          26,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 33
+      }
+    },
+    "pkg.lab.projector": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          337,
+          91,
+          26,
+          32
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 31
+      }
+    },
+    "pkg.lab.holoDais": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          364,
+          91,
+          58,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 29,
+        "y": 45
+      }
+    },
+    "pkg.lab.capsuleRedGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          423,
+          91,
+          20,
+          46
+        ],
+        [
+          444,
+          91,
+          20,
+          46
+        ],
+        [
+          465,
+          91,
+          20,
+          46
+        ],
+        [
+          486,
+          91,
+          20,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 45
+      },
+      "fps": 3.6,
+      "loop": true
+    },
+    "pkg.lab.capsuleBlueGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          1,
+          154,
+          20,
+          46
+        ],
+        [
+          22,
+          154,
+          20,
+          46
+        ],
+        [
+          43,
+          154,
+          20,
+          46
+        ],
+        [
+          64,
+          154,
+          20,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 45
+      },
+      "fps": 4.2,
+      "loop": true
+    },
+    "pkg.lab.capsuleGreenGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          85,
+          154,
+          20,
+          48
+        ],
+        [
+          106,
+          154,
+          20,
+          48
+        ],
+        [
+          127,
+          154,
+          20,
+          48
+        ],
+        [
+          148,
+          154,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      },
+      "fps": 3.8,
+      "loop": true
+    },
+    "pkg.lab.capsuleAmberGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          169,
+          154,
+          20,
+          48
+        ],
+        [
+          190,
+          154,
+          20,
+          48
+        ],
+        [
+          211,
+          154,
+          20,
+          48
+        ],
+        [
+          232,
+          154,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      },
+      "fps": 4.5,
+      "loop": true
+    },
+    "pkg.lab.capsulePinkGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          253,
+          154,
+          20,
+          46
+        ],
+        [
+          274,
+          154,
+          20,
+          46
+        ],
+        [
+          295,
+          154,
+          20,
+          46
+        ],
+        [
+          316,
+          154,
+          20,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 45
+      },
+      "fps": 4.1,
+      "loop": true
+    },
+    "pkg.lab.capsuleCyanGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          337,
+          154,
+          20,
+          48
+        ],
+        [
+          358,
+          154,
+          20,
+          48
+        ],
+        [
+          379,
+          154,
+          20,
+          48
+        ],
+        [
+          400,
+          154,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      },
+      "fps": 3.9,
+      "loop": true
+    },
+    "pkg.lab.portalGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          421,
+          154,
+          84,
+          62
+        ],
+        [
+          1,
+          217,
+          84,
+          62
+        ],
+        [
+          86,
+          217,
+          84,
+          62
+        ],
+        [
+          171,
+          217,
+          84,
+          62
+        ]
+      ],
+      "origin": {
+        "x": 42,
+        "y": 61
+      },
+      "fps": 4.6,
+      "loop": true
+    },
+    "pkg.lab.reactorGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          256,
+          217,
+          72,
+          50
+        ],
+        [
+          329,
+          217,
+          72,
+          50
+        ],
+        [
+          402,
+          217,
+          72,
+          50
+        ],
+        [
+          1,
+          280,
+          72,
+          50
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 49
+      },
+      "fps": 4,
+      "loop": true
+    },
+    "pkg.lab.tanksCyanGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          74,
+          280,
+          60,
+          44
+        ],
+        [
+          135,
+          280,
+          60,
+          44
+        ],
+        [
+          196,
+          280,
+          60,
+          44
+        ],
+        [
+          257,
+          280,
+          60,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 30,
+        "y": 43
+      },
+      "fps": 4.4,
+      "loop": true
+    },
+    "pkg.lab.furnaceGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          318,
+          280,
+          64,
+          46
+        ],
+        [
+          383,
+          280,
+          64,
+          46
+        ],
+        [
+          1,
+          331,
+          64,
+          46
+        ],
+        [
+          66,
+          331,
+          64,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 32,
+        "y": 45
+      },
+      "fps": 5,
+      "loop": true
+    },
+    "pkg.lab.holoDaisGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          131,
+          331,
+          58,
+          46
+        ],
+        [
+          190,
+          331,
+          58,
+          46
+        ],
+        [
+          249,
+          331,
+          58,
+          46
+        ],
+        [
+          308,
+          331,
+          58,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 29,
+        "y": 45
+      },
+      "fps": 5.5,
+      "loop": true
+    },
+    "pkg.lab.beaconGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          367,
+          331,
+          14,
+          16
+        ],
+        [
+          382,
+          331,
+          14,
+          16
+        ],
+        [
+          397,
+          331,
+          14,
+          16
+        ],
+        [
+          412,
+          331,
+          14,
+          16
+        ]
+      ],
+      "origin": {
+        "x": 7,
+        "y": 15
+      },
+      "fps": 6.5,
+      "loop": true
+    },
+    "pkg.lab.capsuleCrystalGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          427,
+          331,
+          22,
+          48
+        ],
+        [
+          450,
+          331,
+          22,
+          48
+        ],
+        [
+          473,
+          331,
+          22,
+          48
+        ],
+        [
+          1,
+          380,
+          22,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 47
+      },
+      "fps": 4,
+      "loop": true
+    },
+    "pkg.lab.capsuleSpecimenGlow": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          24,
+          380,
+          20,
+          48
+        ],
+        [
+          45,
+          380,
+          20,
+          48
+        ],
+        [
+          66,
+          380,
+          20,
+          48
+        ],
+        [
+          87,
+          380,
+          20,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 10,
+        "y": 47
+      },
+      "fps": 4.3,
+      "loop": true
+    },
+    "pkg.nature.tree.a": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          1,
+          1,
+          64,
+          54
+        ]
+      ],
+      "origin": {
+        "x": 32,
+        "y": 53
+      }
+    },
+    "pkg.nature.tree.b": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          66,
+          1,
+          58,
+          54
+        ]
+      ],
+      "origin": {
+        "x": 29,
+        "y": 53
+      }
+    },
+    "pkg.nature.mushroom.purple": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          125,
+          1,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      }
+    },
+    "pkg.nature.mushroom.pink": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          154,
+          1,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      }
+    },
+    "pkg.nature.mushroom.violet": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          183,
+          1,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      }
+    },
+    "pkg.nature.mushroom.blue": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          212,
+          1,
+          26,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 21
+      }
+    },
+    "pkg.nature.mushroom.cyan": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          239,
+          1,
+          26,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 21
+      }
+    },
+    "pkg.nature.mossyrock": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          266,
+          1,
+          28,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 21
+      }
+    },
+    "pkg.nature.mossyrock2": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          295,
+          1,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      }
+    },
+    "pkg.nature.crystal.green": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          324,
+          1,
+          32,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 16,
+        "y": 25
+      }
+    },
+    "pkg.nature.mushroom.orange": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          357,
+          1,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      }
+    },
+    "pkg.nature.mushroom.blue2": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          386,
+          1,
+          28,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 21
+      }
+    },
+    "pkg.nature.crystal.violet": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          415,
+          1,
+          30,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 15,
+        "y": 23
+      }
+    },
+    "pkg.nature.crystal.azure": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          446,
+          1,
+          26,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 23
+      }
+    },
+    "pkg.nature.crystal.rose": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          473,
+          1,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      }
+    },
+    "pkg.nature.crystal.small": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          1,
+          56,
+          16,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 8,
+        "y": 17
+      }
+    },
+    "pkg.nature.crystal.tiny": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          18,
+          56,
+          14,
+          14
+        ]
+      ],
+      "origin": {
+        "x": 7,
+        "y": 13
+      }
+    },
+    "pkg.nature.rock": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          33,
+          56,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      }
+    },
+    "pkg.nature.log.moss": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          62,
+          56,
+          46,
+          28
+        ]
+      ],
+      "origin": {
+        "x": 23,
+        "y": 27
+      }
+    },
+    "pkg.nature.log.hollow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          109,
+          56,
+          40,
+          28
+        ]
+      ],
+      "origin": {
+        "x": 20,
+        "y": 27
+      }
+    },
+    "pkg.nature.stump": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          150,
+          56,
+          32,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 16,
+        "y": 21
+      }
+    },
+    "pkg.nature.vine.moss": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          183,
+          56,
+          18,
+          28
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 27
+      }
+    },
+    "pkg.nature.vine.wisteria": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          202,
+          56,
+          26,
+          28
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 27
+      }
+    },
+    "pkg.nature.vine.swag": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          229,
+          56,
+          26,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 23
+      }
+    },
+    "pkg.nature.vine.twist": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          256,
+          56,
+          12,
+          28
+        ]
+      ],
+      "origin": {
+        "x": 6,
+        "y": 27
+      }
+    },
+    "pkg.nature.plant.purple": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          269,
+          56,
+          26,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 23
+      }
+    },
+    "pkg.nature.plant.green": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          296,
+          56,
+          22,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 21
+      }
+    },
+    "pkg.nature.flower.pink": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          319,
+          56,
+          24,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21
+      }
+    },
+    "pkg.nature.plant.teal": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          344,
+          56,
+          22,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 21
+      }
+    },
+    "pkg.nature.plant.leaf": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          367,
+          56,
+          24,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21
+      }
+    },
+    "pkg.nature.fern": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          392,
+          56,
+          22,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 21
+      }
+    },
+    "pkg.nature.bush.berry": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          415,
+          56,
+          26,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 21
+      }
+    },
+    "pkg.nature.ruin.arch": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          442,
+          56,
+          44,
+          36
+        ]
+      ],
+      "origin": {
+        "x": 22,
+        "y": 35
+      }
+    },
+    "pkg.nature.ruin.column": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          487,
+          56,
+          16,
+          32
+        ]
+      ],
+      "origin": {
+        "x": 8,
+        "y": 31
+      }
+    },
+    "pkg.nature.ruin.column2": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          1,
+          93,
+          16,
+          32
+        ]
+      ],
+      "origin": {
+        "x": 8,
+        "y": 31
+      }
+    },
+    "pkg.nature.ruin.rune": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          18,
+          93,
+          18,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 25
+      }
+    },
+    "pkg.nature.ruin.banner": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          37,
+          93,
+          18,
+          30
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 29
+      }
+    },
+    "pkg.nature.ruin.slab": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          56,
+          93,
+          34,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 17,
+        "y": 23
+      }
+    },
+    "pkg.nature.mushroom.purpleGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          91,
+          93,
+          28,
+          24
+        ],
+        [
+          120,
+          93,
+          28,
+          24
+        ],
+        [
+          149,
+          93,
+          28,
+          24
+        ],
+        [
+          178,
+          93,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      },
+      "fps": 4.2,
+      "loop": true
+    },
+    "pkg.nature.mushroom.pinkGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          207,
+          93,
+          28,
+          24
+        ],
+        [
+          236,
+          93,
+          28,
+          24
+        ],
+        [
+          265,
+          93,
+          28,
+          24
+        ],
+        [
+          294,
+          93,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      },
+      "fps": 4.6,
+      "loop": true
+    },
+    "pkg.nature.mushroom.cyanGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          323,
+          93,
+          26,
+          22
+        ],
+        [
+          350,
+          93,
+          26,
+          22
+        ],
+        [
+          377,
+          93,
+          26,
+          22
+        ],
+        [
+          404,
+          93,
+          26,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 21
+      },
+      "fps": 5,
+      "loop": true
+    },
+    "pkg.nature.mushroom.orangeGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          431,
+          93,
+          28,
+          24
+        ],
+        [
+          460,
+          93,
+          28,
+          24
+        ],
+        [
+          1,
+          126,
+          28,
+          24
+        ],
+        [
+          30,
+          126,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      },
+      "fps": 4.8,
+      "loop": true
+    },
+    "pkg.nature.crystal.greenGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          59,
+          126,
+          32,
+          26
+        ],
+        [
+          92,
+          126,
+          32,
+          26
+        ],
+        [
+          125,
+          126,
+          32,
+          26
+        ],
+        [
+          158,
+          126,
+          32,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 16,
+        "y": 25
+      },
+      "fps": 4.4,
+      "loop": true
+    },
+    "pkg.nature.crystal.violetGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          191,
+          126,
+          30,
+          24
+        ],
+        [
+          222,
+          126,
+          30,
+          24
+        ],
+        [
+          253,
+          126,
+          30,
+          24
+        ],
+        [
+          284,
+          126,
+          30,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 15,
+        "y": 23
+      },
+      "fps": 5,
+      "loop": true
+    },
+    "pkg.nature.crystal.azureGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          315,
+          126,
+          26,
+          24
+        ],
+        [
+          342,
+          126,
+          26,
+          24
+        ],
+        [
+          369,
+          126,
+          26,
+          24
+        ],
+        [
+          396,
+          126,
+          26,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 23
+      },
+      "fps": 4.7,
+      "loop": true
+    },
+    "pkg.nature.crystal.roseGlow": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          423,
+          126,
+          28,
+          24
+        ],
+        [
+          452,
+          126,
+          28,
+          24
+        ],
+        [
+          481,
+          126,
+          28,
+          24
+        ],
+        [
+          1,
+          153,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      },
+      "fps": 5.3,
+      "loop": true
+    },
+    "pkg.nature.gate": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          30,
+          153,
+          100,
+          50
+        ]
+      ],
+      "origin": {
+        "x": 50,
+        "y": 49
+      }
+    },
+    "pkg.nature.cave": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          131,
+          153,
+          96,
+          56
+        ]
+      ],
+      "origin": {
+        "x": 48,
+        "y": 55
+      }
+    },
+    "pkg.nature.bridge.stone": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          228,
+          153,
+          48,
+          20
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 19
+      }
+    },
+    "pkg.nature.bridge.wood": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          277,
+          153,
+          52,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 26,
+        "y": 23
+      }
+    },
+    "pkg.pose.0.0": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          1,
+          1,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.0.1": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          74,
+          1,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.0.2": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          147,
+          1,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.0.3": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          220,
+          1,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.1.0": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          293,
+          1,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.1.1": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          366,
+          1,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.1.2": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          439,
+          1,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.1.3": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          1,
+          46,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.2.0": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          74,
+          46,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.2.1": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          147,
+          46,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.2.2": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          220,
+          46,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.2.3": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          293,
+          46,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.3.0": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          366,
+          46,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.3.1": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          439,
+          46,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.3.2": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          1,
+          91,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.3.3": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          74,
+          91,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.4.0": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          147,
+          91,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.4.1": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          220,
+          91,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.4.2": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          293,
+          91,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "pkg.pose.4.3": {
+      "sheet": "pkg-hero-poses",
+      "frames": [
+        [
+          366,
+          91,
+          72,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 42
+      }
+    },
+    "portrait.0": {
+      "sheet": "portraits",
+      "frames": [
+        0
+      ]
+    },
+    "portrait.0.joy": {
+      "sheet": "portraits",
+      "frames": [
+        0
+      ]
+    },
+    "portrait.0.worry": {
+      "sheet": "portraits",
+      "frames": [
+        1
+      ]
+    },
+    "portrait.0.anger": {
+      "sheet": "portraits",
+      "frames": [
+        2
+      ]
+    },
+    "portrait.0.surprise": {
+      "sheet": "portraits",
+      "frames": [
+        3
+      ]
+    },
+    "portrait.1": {
+      "sheet": "portraits",
+      "frames": [
+        4
+      ]
+    },
+    "portrait.1.joy": {
+      "sheet": "portraits",
+      "frames": [
+        4
+      ]
+    },
+    "portrait.1.worry": {
+      "sheet": "portraits",
+      "frames": [
+        5
+      ]
+    },
+    "portrait.1.anger": {
+      "sheet": "portraits",
+      "frames": [
+        6
+      ]
+    },
+    "portrait.1.surprise": {
+      "sheet": "portraits",
+      "frames": [
+        7
+      ]
+    },
+    "portrait.2": {
+      "sheet": "portraits",
+      "frames": [
+        8
+      ]
+    },
+    "portrait.2.joy": {
+      "sheet": "portraits",
+      "frames": [
+        8
+      ]
+    },
+    "portrait.2.worry": {
+      "sheet": "portraits",
+      "frames": [
+        9
+      ]
+    },
+    "portrait.2.anger": {
+      "sheet": "portraits",
+      "frames": [
+        10
+      ]
+    },
+    "portrait.2.surprise": {
+      "sheet": "portraits",
+      "frames": [
+        11
+      ]
+    },
+    "portrait.3": {
+      "sheet": "portraits",
+      "frames": [
+        12
+      ]
+    },
+    "portrait.3.joy": {
+      "sheet": "portraits",
+      "frames": [
+        12
+      ]
+    },
+    "portrait.3.worry": {
+      "sheet": "portraits",
+      "frames": [
+        13
+      ]
+    },
+    "portrait.3.anger": {
+      "sheet": "portraits",
+      "frames": [
+        14
+      ]
+    },
+    "portrait.3.surprise": {
+      "sheet": "portraits",
+      "frames": [
+        15
+      ]
+    },
+    "portrait.4": {
+      "sheet": "portraits",
+      "frames": [
+        16
+      ]
+    },
+    "portrait.4.joy": {
+      "sheet": "portraits",
+      "frames": [
+        16
+      ]
+    },
+    "portrait.4.worry": {
+      "sheet": "portraits",
+      "frames": [
+        17
+      ]
+    },
+    "portrait.4.anger": {
+      "sheet": "portraits",
+      "frames": [
+        18
+      ]
+    },
+    "portrait.4.surprise": {
+      "sheet": "portraits",
+      "frames": [
+        19
+      ]
+    },
+    "monster.0": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          1,
+          1,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.mob.0": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          82,
+          1,
+          44,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 22,
+        "y": 38
+      }
+    },
+    "monster.1": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          127,
+          1,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.mob.1": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          208,
+          1,
+          44,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 22,
+        "y": 38
+      }
+    },
+    "monster.2": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          253,
+          1,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.mob.2": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          334,
+          1,
+          44,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 22,
+        "y": 38
+      }
+    },
+    "monster.3": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          379,
+          1,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.mob.3": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          460,
+          1,
+          44,
+          40
+        ]
+      ],
+      "origin": {
+        "x": 22,
+        "y": 38
+      }
+    },
+    "pkg.monster.spare.0": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          1,
+          74,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.monster.spare.1": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          82,
+          74,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.monster.spare.2": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          163,
+          74,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.monster.spare.3": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          244,
+          74,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.monster.spare.4": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          325,
+          74,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "pkg.monster.spare.5": {
+      "sheet": "pkg-monsters",
+      "frames": [
+        [
+          406,
+          74,
+          80,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 40,
+        "y": 70
+      }
+    },
+    "boss.0": {
+      "sheet": "pkg-bosses",
+      "frames": [
+        [
+          1,
+          1,
+          112,
+          100
+        ]
+      ],
+      "origin": {
+        "x": 56,
+        "y": 98
+      }
+    },
+    "boss.1": {
+      "sheet": "pkg-bosses",
+      "frames": [
+        [
+          114,
+          1,
+          112,
+          100
+        ]
+      ],
+      "origin": {
+        "x": 56,
+        "y": 98
+      }
+    },
+    "boss.2": {
+      "sheet": "pkg-bosses",
+      "frames": [
+        [
+          227,
+          1,
+          112,
+          100
+        ]
+      ],
+      "origin": {
+        "x": 56,
+        "y": 98
+      }
+    },
+    "pkg.fx.element.fire": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          1,
+          1,
+          48,
+          42
+        ],
+        [
+          50,
+          1,
+          48,
+          42
+        ],
+        [
+          99,
+          1,
+          48,
+          42
+        ],
+        [
+          148,
+          1,
+          48,
+          42
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 21
+      },
+      "fps": 14,
+      "loop": false
+    },
+    "pkg.fx.element.ice": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          197,
+          1,
+          48,
+          42
+        ],
+        [
+          246,
+          1,
+          48,
+          42
+        ],
+        [
+          295,
+          1,
+          48,
+          42
+        ],
+        [
+          344,
+          1,
+          48,
+          42
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 21
+      },
+      "fps": 14,
+      "loop": false
+    },
+    "pkg.fx.element.nature": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          393,
+          1,
+          48,
+          42
+        ],
+        [
+          442,
+          1,
+          48,
+          42
+        ],
+        [
+          1,
+          44,
+          48,
+          42
+        ],
+        [
+          50,
+          44,
+          48,
+          42
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 21
+      },
+      "fps": 14,
+      "loop": false
+    },
+    "pkg.fx.element.lightning": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          99,
+          44,
+          48,
+          42
+        ],
+        [
+          148,
+          44,
+          48,
+          42
+        ],
+        [
+          197,
+          44,
+          48,
+          42
+        ],
+        [
+          246,
+          44,
+          48,
+          42
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 21
+      },
+      "fps": 14,
+      "loop": false
+    },
+    "pkg.fx.element.radiant": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          295,
+          44,
+          48,
+          42
+        ],
+        [
+          344,
+          44,
+          48,
+          42
+        ],
+        [
+          393,
+          44,
+          48,
+          42
+        ],
+        [
+          442,
+          44,
+          48,
+          42
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 21
+      },
+      "fps": 14,
+      "loop": false
+    },
+    "pkg.fx.bolt.fire": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          1,
+          87,
+          36,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 18,
+        "y": 11
+      },
+      "fps": 12,
+      "loop": false
+    },
+    "pkg.fx.bolt.ice": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          38,
+          87,
+          36,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 18,
+        "y": 11
+      },
+      "fps": 12,
+      "loop": false
+    },
+    "pkg.fx.bolt.nature": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          75,
+          87,
+          36,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 18,
+        "y": 11
+      },
+      "fps": 12,
+      "loop": false
+    },
+    "pkg.fx.bolt.lightning": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          112,
+          87,
+          36,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 18,
+        "y": 11
+      },
+      "fps": 12,
+      "loop": false
+    },
+    "pkg.fx.bolt.radiant": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          149,
+          87,
+          36,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 18,
+        "y": 11
+      },
+      "fps": 12,
+      "loop": false
+    },
+    "pkg.fx.starburst": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          186,
+          87,
+          64,
+          64
+        ],
+        [
+          251,
+          87,
+          64,
+          64
+        ],
+        [
+          316,
+          87,
+          64,
+          64
+        ],
+        [
+          381,
+          87,
+          64,
+          64
+        ]
+      ],
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "fps": 14,
+      "loop": false
+    },
+    "pkg.fx.orb": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          446,
+          87,
+          44,
+          44
+        ],
+        [
+          1,
+          152,
+          44,
+          44
+        ],
+        [
+          46,
+          152,
+          44,
+          44
+        ],
+        [
+          91,
+          152,
+          44,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 22,
+        "y": 22
+      },
+      "fps": 10,
+      "loop": false
+    },
+    "pkg.fx.powerup": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          136,
+          152,
+          72,
+          72
+        ],
+        [
+          209,
+          152,
+          72,
+          72
+        ],
+        [
+          282,
+          152,
+          72,
+          72
+        ],
+        [
+          355,
+          152,
+          72,
+          72
+        ]
+      ],
+      "origin": {
+        "x": 36,
+        "y": 36
+      },
+      "fps": 9,
+      "loop": true
+    },
+    "pkg.fx.smoke": {
+      "sheet": "pkg-fx",
+      "frames": [
+        [
+          428,
+          152,
+          40,
+          36
+        ]
+      ],
+      "origin": {
+        "x": 20,
+        "y": 18
+      },
+      "fps": 12,
+      "loop": false
+    },
+    "pkg.icon.potionRed": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          1,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.potionBlue": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          20,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.potionGreen": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          39,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.potionPurple": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          58,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.crystalBlue": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          77,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.crystalViolet": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          96,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.coin": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          115,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.orb": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          134,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.sword": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          153,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.spear": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          172,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.blaster": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          191,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.shield": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          210,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.chest": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          229,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.key": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          248,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.compass": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          267,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.medal": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          286,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.fire": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          305,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.ice": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          324,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.leaf": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          343,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.lightning": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          362,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.star": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          381,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.crystalOrbit": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          400,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.planet": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          419,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "pkg.icon.canister": {
+      "sheet": "pkg-ui",
+      "frames": [
+        [
+          438,
+          1,
+          18,
+          18
+        ]
+      ],
+      "origin": {
+        "x": 9,
+        "y": 9
+      }
+    },
+    "battle.0": {
+      "sheet": "battle",
+      "frames": [
+        0
+      ]
+    },
+    "battle.1": {
+      "sheet": "battle",
+      "frames": [
+        1
+      ]
+    },
+    "battle.2": {
+      "sheet": "battle",
+      "frames": [
+        2
+      ]
+    },
+    "battle.3": {
+      "sheet": "battle",
+      "frames": [
+        3
+      ]
+    },
+    "battle.4": {
+      "sheet": "battle",
+      "frames": [
+        4
+      ]
+    },
+    "pkg.city.beacon.city-light": {
+      "sheet": "pkg-city-lights",
+      "frames": [
+        [
+          1,
+          1,
+          22,
+          44
+        ],
+        [
+          24,
+          1,
+          22,
+          44
+        ],
+        [
+          47,
+          1,
+          22,
+          44
+        ],
+        [
+          70,
+          1,
+          22,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 11,
+        "y": 43
+      },
+      "fps": 3.6,
+      "loop": true
+    },
+    "pkg.city.tree.green.city-light": {
+      "sheet": "pkg-city-lights",
+      "frames": [
+        [
+          93,
+          1,
+          54,
+          52
+        ],
+        [
+          148,
+          1,
+          54,
+          52
+        ],
+        [
+          1,
+          54,
+          54,
+          52
+        ],
+        [
+          56,
+          54,
+          54,
+          52
+        ]
+      ],
+      "origin": {
+        "x": 27,
+        "y": 51
+      },
+      "fps": 2.4,
+      "loop": true
+    },
+    "pkg.city.tree.pink.city-light": {
+      "sheet": "pkg-city-lights",
+      "frames": [
+        [
+          111,
+          54,
+          50,
+          52
+        ],
+        [
+          162,
+          54,
+          50,
+          52
+        ],
+        [
+          1,
+          107,
+          50,
+          52
+        ],
+        [
+          52,
+          107,
+          50,
+          52
+        ]
+      ],
+      "origin": {
+        "x": 25,
+        "y": 51
+      },
+      "fps": 2.4,
+      "loop": true
+    },
+    "pkg.city.tree.gold.city-light": {
+      "sheet": "pkg-city-lights",
+      "frames": [
+        [
+          103,
+          107,
+          52,
+          48
+        ],
+        [
+          156,
+          107,
+          52,
+          48
+        ],
+        [
+          1,
+          160,
+          52,
+          48
+        ],
+        [
+          54,
+          160,
+          52,
+          48
+        ]
+      ],
+      "origin": {
+        "x": 26,
+        "y": 47
+      },
+      "fps": 2.4,
+      "loop": true
+    },
+    "pkg.city.tree.palm.city-light": {
+      "sheet": "pkg-city-lights",
+      "frames": [
+        [
+          107,
+          160,
+          48,
+          46
+        ],
+        [
+          156,
+          160,
+          48,
+          46
+        ],
+        [
+          205,
+          160,
+          48,
+          46
+        ],
+        [
+          1,
+          209,
+          48,
+          46
+        ]
+      ],
+      "origin": {
+        "x": 24,
+        "y": 45
+      },
+      "fps": 2.4,
+      "loop": true
+    },
+    "pkg.city.lamp.city-light": {
+      "sheet": "pkg-city-lights",
+      "frames": [
+        [
+          50,
+          209,
+          12,
+          30
+        ],
+        [
+          63,
+          209,
+          12,
+          30
+        ],
+        [
+          76,
+          209,
+          12,
+          30
+        ],
+        [
+          89,
+          209,
+          12,
+          30
+        ]
+      ],
+      "origin": {
+        "x": 6,
+        "y": 29
+      },
+      "fps": 3.6,
+      "loop": true
+    },
+    "pkg.city.lampDouble.city-light": {
+      "sheet": "pkg-city-lights",
+      "frames": [
+        [
+          102,
+          209,
+          24,
+          34
+        ],
+        [
+          127,
+          209,
+          24,
+          34
+        ],
+        [
+          152,
+          209,
+          24,
+          34
+        ],
+        [
+          177,
+          209,
+          24,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 33
+      },
+      "fps": 3.6,
+      "loop": true
+    },
+    "prop.gate": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          199,
+          102,
+          42,
+          44
+        ]
+      ],
+      "origin": {
+        "x": 21,
+        "y": 43
+      }
+    },
+    "prop.chest.closed": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          246,
+          187,
+          24,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 23
+      }
+    },
+    "prop.chest.open": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          84,
+          309,
+          28,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 25
+      }
+    },
+    "prop.prism": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          315,
+          126,
+          26,
+          24
+        ],
+        [
+          342,
+          126,
+          26,
+          24
+        ],
+        [
+          369,
+          126,
+          26,
+          24
+        ],
+        [
+          396,
+          126,
+          26,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 23
+      },
+      "fps": 4.7,
+      "loop": true
+    },
+    "prop.rune.0": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          423,
+          126,
+          28,
+          24
+        ],
+        [
+          452,
+          126,
+          28,
+          24
+        ],
+        [
+          481,
+          126,
+          28,
+          24
+        ],
+        [
+          1,
+          153,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      },
+      "fps": 5.3,
+      "loop": true
+    },
+    "prop.rune.1": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          315,
+          126,
+          26,
+          24
+        ],
+        [
+          342,
+          126,
+          26,
+          24
+        ],
+        [
+          369,
+          126,
+          26,
+          24
+        ],
+        [
+          396,
+          126,
+          26,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 23
+      },
+      "fps": 4.7,
+      "loop": true
+    },
+    "prop.rune.2": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          59,
+          126,
+          32,
+          26
+        ],
+        [
+          92,
+          126,
+          32,
+          26
+        ],
+        [
+          125,
+          126,
+          32,
+          26
+        ],
+        [
+          158,
+          126,
+          32,
+          26
+        ]
+      ],
+      "origin": {
+        "x": 16,
+        "y": 25
+      },
+      "fps": 4.4,
+      "loop": true
+    },
+    "prop.clock": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          109,
+          102,
+          26,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 33
+      }
+    },
+    "prop.lens": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          337,
+          91,
+          26,
+          32
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 31
+      }
+    },
+    "prop.nest": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          319,
+          56,
+          24,
+          22
+        ]
+      ],
+      "origin": {
+        "x": 12,
+        "y": 21
+      }
+    },
+    "prop.heart": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          242,
+          102,
+          28,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 33
+      }
+    },
+    "prop.astrolabe": {
+      "sheet": "pkg-city",
+      "frames": [
+        [
+          242,
+          102,
+          28,
+          34
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 33
+      }
+    },
+    "prop.map": {
+      "sheet": "pkg-lab",
+      "frames": [
+        [
+          337,
+          91,
+          26,
+          32
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 31
+      }
+    },
+    "prop.seal.0": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          423,
+          126,
+          28,
+          24
+        ],
+        [
+          452,
+          126,
+          28,
+          24
+        ],
+        [
+          481,
+          126,
+          28,
+          24
+        ],
+        [
+          1,
+          153,
+          28,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 14,
+        "y": 23
+      },
+      "fps": 5.3,
+      "loop": true
+    },
+    "prop.seal.1": {
+      "sheet": "pkg-nature",
+      "frames": [
+        [
+          315,
+          126,
+          26,
+          24
+        ],
+        [
+          342,
+          126,
+          26,
+          24
+        ],
+        [
+          369,
+          126,
+          26,
+          24
+        ],
+        [
+          396,
+          126,
+          26,
+          24
+        ]
+      ],
+      "origin": {
+        "x": 13,
+        "y": 23
+      },
+      "fps": 4.7,
+      "loop": true
+    },
+    "battle.5": {
+      "sheet": "battle",
+      "frames": [
+        5
+      ]
+    },
+    "battle.6": {
+      "sheet": "battle",
+      "frames": [
+        6
+      ]
+    },
+    "battle.7": {
+      "sheet": "battle",
+      "frames": [
+        7
+      ]
+    }
+  },
+  "effects": {
+    "hit": {
+      "sprites": [
+        "pkg.fx.bolt.fire",
+        "pkg.fx.bolt.ice",
+        "pkg.fx.bolt.nature",
+        "pkg.fx.bolt.lightning",
+        "pkg.fx.bolt.radiant"
+      ],
+      "anchor": "enemy"
+    },
+    "skill": {
+      "sprites": [
+        "pkg.fx.element.fire",
+        "pkg.fx.element.ice",
+        "pkg.fx.element.nature",
+        "pkg.fx.element.lightning",
+        "pkg.fx.element.radiant"
+      ],
+      "anchor": "enemy"
+    },
+    "guard": {
+      "sprites": [
+        "pkg.icon.shield"
+      ],
+      "anchor": "party"
+    },
+    "item": {
+      "sprites": [
+        "pkg.icon.potionRed"
+      ],
+      "anchor": "party"
+    },
+    "combo": {
+      "sprites": [
+        "pkg.fx.starburst"
+      ],
+      "anchor": "enemy"
+    },
+    "nova": {
+      "sprites": [
+        "pkg.fx.starburst"
+      ],
+      "anchor": "screen"
+    }
+  },
+  "maps": {
+    "city": {
+      "src": "maps/city.json"
+    },
+    "lab": {
+      "src": "maps/lab.json"
+    },
+    "forest": {
+      "src": "maps/forest.json"
+    },
+    "temple": {
+      "src": "maps/temple.json"
+    },
+    "fortress": {
+      "src": "maps/fortress.json"
+    },
+    "int_atelier": {
+      "src": "maps/int_atelier.json"
+    },
+    "int_observatory": {
+      "src": "maps/int_observatory.json"
+    },
+    "int_clock": {
+      "src": "maps/int_clock.json"
+    },
+    "int_greenhouse": {
+      "src": "maps/int_greenhouse.json"
+    },
+    "int_workshop": {
+      "src": "maps/int_workshop.json"
+    },
+    "int_inn": {
+      "src": "maps/int_inn.json"
+    },
+    "grove": {
+      "src": "maps/grove.json"
+    },
+    "temple_halls": {
+      "src": "maps/temple_halls.json"
+    },
+    "amethyst": {
+      "src": "maps/amethyst.json"
+    },
+    "solar": {
+      "src": "maps/solar.json"
+    },
+    "glacial": {
+      "src": "maps/glacial.json"
+    },
+    "sanctuary": {
+      "src": "maps/sanctuary.json"
+    },
+    "temple_vault": {
+      "src": "maps/temple_vault.json"
+    }
+  },
+  "world": {
+    "regions": {
+      "city": {
+        "name": "Cidade Estelar",
+        "marker": {
+          "x": 0.15,
+          "y": 0.41
+        },
+        "level": 1,
+        "info": "Comércio e missões."
+      },
+      "lab": {
+        "name": "Laboratório Secreto",
+        "marker": {
+          "x": 0.28,
+          "y": 0.48
+        },
+        "level": 1,
+        "info": "A energia da cidade passa pelo prisma ancestral."
+      },
+      "forest": {
+        "name": "Floresta Cristalina",
+        "marker": {
+          "x": 0.4,
+          "y": 0.43
+        },
+        "level": 2,
+        "info": "Aqui surgiram os primeiros cristais."
+      },
+      "temple": {
+        "name": "Templo das Estrelas",
+        "marker": {
+          "x": 0.54,
+          "y": 0.16
+        },
+        "level": 5,
+        "info": "Três cristais guardam a origem da energia."
+      },
+      "fortress": {
+        "name": "Fortaleza das Sombras",
+        "marker": {
+          "x": 0.67,
+          "y": 0.19
+        },
+        "level": 7,
+        "info": "O Eclipse desviou o fluxo ancestral."
+      },
+      "grove": {
+        "name": "Bosque Oriental",
+        "marker": {
+          "x": 0.7,
+          "y": 0.39
+        },
+        "level": 4,
+        "info": "Bosque úmido onde os cristais alimentam fungos luminosos.",
+        "resource": "Esporos lunares",
+        "arena": 2,
+        "anchor": [
+          384,
+          214
+        ],
+        "mobs": [
+          [
+            220,
+            205,
+            1,
+            "Mariposa lunar",
+            "Comum",
+            45
+          ],
+          [
+            266,
+            229,
+            1,
+            "Mariposa lunar",
+            "Comum",
+            45
+          ],
+          [
+            470,
+            140,
+            2,
+            "Vigia dos esporos",
+            "Raro",
+            90
+          ],
+          [
+            516,
+            254,
+            3,
+            "Lobo micelial",
+            "Elite",
+            130
+          ],
+          [
+            648,
+            315,
+            2,
+            "Matriarca do Bosque",
+            "Chefe",
+            210
+          ]
+        ],
+        "nodes": [
+          [
+            132,
+            279
+          ],
+          [
+            441,
+            244
+          ],
+          [
+            599,
+            105
+          ]
+        ]
+      },
+      "temple_halls": {
+        "name": "Salões do Templo",
+        "marker": {
+          "x": 0.58,
+          "y": 0.27
+        },
+        "level": 6,
+        "info": "Os corredores ligavam a superfície às minas.",
+        "resource": "Fragmento astral",
+        "arena": 3,
+        "anchor": [
+          384,
+          214
+        ],
+        "mobs": [
+          [
+            220,
+            205,
+            0,
+            "Sentinela do átrio",
+            "Comum",
+            45
+          ],
+          [
+            266,
+            229,
+            0,
+            "Sentinela do átrio",
+            "Comum",
+            45
+          ],
+          [
+            470,
+            140,
+            2,
+            "Vigia das inscrições",
+            "Raro",
+            90
+          ],
+          [
+            516,
+            254,
+            3,
+            "Guardião de bronze",
+            "Elite",
+            130
+          ],
+          [
+            648,
+            315,
+            3,
+            "Arauto do Zênite",
+            "Chefe",
+            210
+          ]
+        ],
+        "nodes": [
+          [
+            132,
+            279
+          ],
+          [
+            441,
+            244
+          ],
+          [
+            599,
+            105
+          ]
+        ]
+      },
+      "amethyst": {
+        "name": "Cavernas de Ametista",
+        "marker": {
+          "x": 0.87,
+          "y": 0.57
+        },
+        "level": 7,
+        "info": "Cristais corrompidos contaminam as galerias.",
+        "resource": "Ametista viva",
+        "arena": 5,
+        "anchor": [
+          384,
+          214
+        ],
+        "mobs": [
+          [
+            220,
+            205,
+            2,
+            "Vigia de ametista",
+            "Comum",
+            45
+          ],
+          [
+            266,
+            229,
+            2,
+            "Vigia de ametista",
+            "Comum",
+            45
+          ],
+          [
+            470,
+            140,
+            1,
+            "Mariposa do veio",
+            "Raro",
+            90
+          ],
+          [
+            516,
+            254,
+            3,
+            "Lobo corrompido",
+            "Elite",
+            130
+          ],
+          [
+            648,
+            315,
+            3,
+            "Regente da Mina",
+            "Chefe",
+            210
+          ]
+        ],
+        "nodes": [
+          [
+            132,
+            279
+          ],
+          [
+            441,
+            244
+          ],
+          [
+            599,
+            105
+          ]
+        ]
+      },
+      "solar": {
+        "name": "Deserto Solar",
+        "marker": {
+          "x": 0.51,
+          "y": 0.79
+        },
+        "level": 8,
+        "info": "Só as raízes resistentes chegam às dunas.",
+        "resource": "Relíquia solar",
+        "arena": 6,
+        "anchor": [
+          384,
+          214
+        ],
+        "mobs": [
+          [
+            220,
+            205,
+            0,
+            "Escaravelho solar",
+            "Comum",
+            45
+          ],
+          [
+            266,
+            229,
+            0,
+            "Escaravelho solar",
+            "Comum",
+            45
+          ],
+          [
+            470,
+            140,
+            1,
+            "Asa do meio-dia",
+            "Raro",
+            90
+          ],
+          [
+            516,
+            254,
+            2,
+            "Vigia das dunas",
+            "Elite",
+            130
+          ],
+          [
+            648,
+            315,
+            3,
+            "Regente das Brasas",
+            "Chefe",
+            210
+          ]
+        ],
+        "nodes": [
+          [
+            132,
+            279
+          ],
+          [
+            441,
+            244
+          ],
+          [
+            599,
+            105
+          ]
+        ]
+      },
+      "glacial": {
+        "name": "Serra Glacial",
+        "marker": {
+          "x": 0.84,
+          "y": 0.15
+        },
+        "level": 9,
+        "info": "A neve cobre as últimas árvores do corredor oriental.",
+        "resource": "Gelo estelar",
+        "arena": 7,
+        "anchor": [
+          384,
+          214
+        ],
+        "mobs": [
+          [
+            220,
+            205,
+            3,
+            "Lobo da neve",
+            "Comum",
+            45
+          ],
+          [
+            266,
+            229,
+            3,
+            "Lobo da neve",
+            "Comum",
+            45
+          ],
+          [
+            470,
+            140,
+            1,
+            "Asa boreal",
+            "Raro",
+            90
+          ],
+          [
+            516,
+            254,
+            2,
+            "Vigia glacial",
+            "Elite",
+            130
+          ],
+          [
+            648,
+            315,
+            3,
+            "Alfa da Serra",
+            "Chefe",
+            210
+          ]
+        ],
+        "nodes": [
+          [
+            132,
+            279
+          ],
+          [
+            441,
+            244
+          ],
+          [
+            599,
+            105
+          ]
+        ]
+      },
+      "sanctuary": {
+        "name": "Santuário Cósmico",
+        "marker": {
+          "x": 0.15,
+          "y": 0.76
+        },
+        "level": 11,
+        "info": "O portal leva ao local onde o fluxo de estrelas se divide.",
+        "resource": "Essência cósmica",
+        "arena": 3,
+        "anchor": [
+          384,
+          214
+        ],
+        "mobs": [
+          [
+            220,
+            205,
+            1,
+            "Mariposa sideral",
+            "Comum",
+            45
+          ],
+          [
+            266,
+            229,
+            1,
+            "Mariposa sideral",
+            "Comum",
+            45
+          ],
+          [
+            470,
+            140,
+            0,
+            "Sentinela de órbita",
+            "Raro",
+            90
+          ],
+          [
+            516,
+            254,
+            3,
+            "Guardião do fluxo",
+            "Elite",
+            130
+          ],
+          [
+            648,
+            315,
+            3,
+            "Sentinela do Nadir",
+            "Chefe",
+            210
+          ]
+        ],
+        "nodes": [
+          [
+            132,
+            279
+          ],
+          [
+            441,
+            244
+          ],
+          [
+            599,
+            105
+          ]
+        ]
+      },
+      "temple_vault": {
+        "name": "Câmara do Véu",
+        "marker": {
+          "x": 0.48,
+          "y": 0.22
+        },
+        "level": 7,
+        "info": "Um corredor oculto guarda o primeiro registro da corrupção.",
+        "resource": "Sigilo do Véu",
+        "arena": 5,
+        "anchor": [
+          384,
+          214
+        ],
+        "mobs": [
+          [
+            220,
+            205,
+            0,
+            "Sentinela esquecida",
+            "Comum",
+            45
+          ],
+          [
+            266,
+            229,
+            0,
+            "Sentinela esquecida",
+            "Comum",
+            45
+          ],
+          [
+            470,
+            140,
+            2,
+            "Vigia do Véu",
+            "Raro",
+            90
+          ],
+          [
+            516,
+            254,
+            3,
+            "Guardião do sigilo",
+            "Elite",
+            130
+          ],
+          [
+            648,
+            315,
+            2,
+            "Arquivista do Vazio",
+            "Chefe",
+            210
+          ]
+        ],
+        "nodes": [
+          [
+            132,
+            279
+          ],
+          [
+            441,
+            244
+          ],
+          [
+            599,
+            105
+          ]
+        ]
+      }
+    },
+    "routes": [
+      {
+        "a": [
+          "forest",
+          534,
+          242,
+          511,
+          242
+        ],
+        "b": [
+          "grove",
+          36,
+          214,
+          64,
+          214
+        ],
+        "step": 4,
+        "secret": false
+      },
+      {
+        "a": [
+          "forest",
+          280,
+          284,
+          280,
+          262
+        ],
+        "b": [
+          "solar",
+          384,
+          45,
+          384,
+          72
+        ],
+        "step": 8,
+        "secret": false
+      },
+      {
+        "a": [
+          "temple",
+          280,
+          257,
+          280,
+          239
+        ],
+        "b": [
+          "temple_halls",
+          384,
+          44,
+          384,
+          71
+        ],
+        "step": 7,
+        "secret": false
+      },
+      {
+        "a": [
+          "grove",
+          384,
+          44,
+          384,
+          70
+        ],
+        "b": [
+          "glacial",
+          384,
+          385,
+          384,
+          360
+        ],
+        "step": 8,
+        "secret": false
+      },
+      {
+        "a": [
+          "grove",
+          650,
+          72,
+          650,
+          101
+        ],
+        "b": [
+          "temple",
+          482,
+          232,
+          457,
+          232
+        ],
+        "step": 8,
+        "secret": false
+      },
+      {
+        "a": [
+          "grove",
+          730,
+          214,
+          704,
+          214
+        ],
+        "b": [
+          "amethyst",
+          36,
+          214,
+          64,
+          214
+        ],
+        "step": 8,
+        "secret": false
+      },
+      {
+        "a": [
+          "temple_halls",
+          730,
+          214,
+          704,
+          214
+        ],
+        "b": [
+          "amethyst",
+          384,
+          44,
+          384,
+          70
+        ],
+        "step": 8,
+        "secret": false
+      },
+      {
+        "a": [
+          "temple_halls",
+          118,
+          342,
+          144,
+          342
+        ],
+        "b": [
+          "temple_vault",
+          36,
+          214,
+          64,
+          214
+        ],
+        "step": 8,
+        "secret": true
+      },
+      {
+        "a": [
+          "amethyst",
+          384,
+          385,
+          384,
+          360
+        ],
+        "b": [
+          "solar",
+          730,
+          214,
+          704,
+          214
+        ],
+        "step": 8,
+        "secret": false
+      },
+      {
+        "a": [
+          "temple_halls",
+          384,
+          385,
+          384,
+          360
+        ],
+        "b": [
+          "sanctuary",
+          384,
+          44,
+          384,
+          71
+        ],
+        "step": 10,
+        "secret": false
+      }
+    ]
+  }
+}

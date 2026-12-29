@@ -1,0 +1,86 @@
+{
+  "id": "int_clock",
+  "name": "Casa do Relojoeiro",
+  "size": {
+    "w": 320,
+    "h": 240
+  },
+  "bounds": {
+    "minX": 18,
+    "minY": 50,
+    "maxX": 302,
+    "maxY": 205
+  },
+  "layers": [
+    {
+      "id": "floor",
+      "type": "tilelayer",
+      "role": "under",
+      "tileset": "pkgCity16",
+      "tiles": [
+        "gggggggggggggggggggg",
+        "bbbcbbbcbbbbcbbbcbbb",
+        "eeeeeeeeeeeeeeeeeeee",
+        "44444444444444444444",
+        "04000011533501005540",
+        "04000000233200005541",
+        "04000000233200105540",
+        "04000100233210100140",
+        "04000110233201000040",
+        "04100000233200000041",
+        "04100001233200001040",
+        "04000111533510010140",
+        "44444444444444444444",
+        "eeeeeeee4ff4eeeeeeee",
+        "gggggggggggggggggggg"
+      ],
+      "z": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "furniture-0",
+      "x": 82,
+      "y": 94,
+      "sprite": "pkg.room.server"
+    },
+    {
+      "id": "furniture-1",
+      "x": 160,
+      "y": 114,
+      "sprite": "pkg.lab.holoDais"
+    },
+    {
+      "id": "furniture-2",
+      "x": 238,
+      "y": 114,
+      "sprite": "pkg.room.bench"
+    },
+    {
+      "id": "furniture-3",
+      "x": 238,
+      "y": 150,
+      "sprite": "pkg.lab.holoDais"
+    }
+  ],
+  "collision": [
+    [
+      56,
+      64,
+      52,
+      30
+    ],
+    [
+      132,
+      88,
+      56,
+      26
+    ],
+    [
+      210,
+      88,
+      56,
+      28
+    ]
+  ]
+}

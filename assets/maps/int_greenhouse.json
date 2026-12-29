@@ -1,0 +1,122 @@
+{
+  "id": "int_greenhouse",
+  "name": "Estufa do Orvalho",
+  "size": {
+    "w": 320,
+    "h": 240
+  },
+  "bounds": {
+    "minX": 18,
+    "minY": 50,
+    "maxX": 302,
+    "maxY": 205
+  },
+  "layers": [
+    {
+      "id": "floor",
+      "type": "tilelayer",
+      "role": "under",
+      "tileset": "pkgNature16",
+      "tiles": [
+        "....................",
+        "....................",
+        "....................",
+        "66666666....66666666",
+        "00222200....10222210",
+        "00245204....00245200",
+        "40254200....00254240",
+        "00244214....00244201",
+        "00245201....00245200",
+        "01222240....14222210",
+        "00010111....11140001",
+        "14004010....00110000",
+        "66666666....66666666",
+        "....................",
+        "...................."
+      ],
+      "z": 0
+    },
+    {
+      "id": "walls-and-paths",
+      "type": "tilelayer",
+      "role": "under",
+      "tileset": "pkgCity16",
+      "tiles": [
+        "gggggggggggggggggggg",
+        "bbcbbbcbbbcbbcbbbcbb",
+        "eeeeeeeeeeeeeeeeeeee",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "........4aa4........",
+        "eeeeeeee4ff4eeeeeeee",
+        "gggggggggggggggggggg"
+      ],
+      "z": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "furniture-0",
+      "x": 78,
+      "y": 128,
+      "sprite": "pkg.city.planter.pink"
+    },
+    {
+      "id": "furniture-1",
+      "x": 242,
+      "y": 128,
+      "sprite": "pkg.city.planter.white"
+    },
+    {
+      "id": "furniture-2",
+      "x": 40,
+      "y": 176,
+      "sprite": "pkg.nature.plant.purple"
+    },
+    {
+      "id": "furniture-3",
+      "x": 280,
+      "y": 176,
+      "sprite": "pkg.nature.flower.pink"
+    },
+    {
+      "id": "furniture-4",
+      "x": 56,
+      "y": 198,
+      "sprite": "pkg.nature.plant.teal"
+    },
+    {
+      "id": "furniture-5",
+      "x": 266,
+      "y": 198,
+      "sprite": "pkg.nature.plant.leaf"
+    }
+  ],
+  "collision": [
+    [
+      54,
+      108,
+      48,
+      20
+    ],
+    [
+      218,
+      108,
+      48,
+      20
+    ],
+    [
+      140,
+      108,
+      40,
+      26
+    ]
+  ]
+}
